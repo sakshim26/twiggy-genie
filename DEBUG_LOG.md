@@ -96,3 +96,27 @@ Verified fast-path results:
 
 All fast-path integration checks passed.
 These are individual measurements, not benchmark averages.
+
+### Frontend integration and spending-limit UX
+
+Verified through the running web application:
+- Registered and demo account access.
+- Profile editing and persistence.
+- Streaming chat and real MCP tool traces.
+- Live cart updates.
+- Explicit order confirmation.
+- Successful simulated order placement.
+- Cart clearing after checkout.
+- Order tracking returned PREPARING.
+- Repeated approval was rejected with zero tool calls.
+
+A quantity increase from INR 272 to INR 544 was initially
+rejected because the cart retained an explicit INR 300 limit.
+The backend guardrail behaved correctly. A fresh demo account
+without that explicit restriction successfully updated the
+quantity to two and generated a new INR 544 preview.
+
+The frontend was updated to distinguish the active spending
+limit from the default profile budget.
+
+Live automatic order notifications remain a separate feature.

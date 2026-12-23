@@ -1,19 +1,98 @@
-﻿import { Sparkles } from "lucide-react";
+﻿"use client";
+
+import { useEffect, useState } from "react";
+import { LoaderCircle } from "lucide-react";
+
+import AuthScreen from "@/components/genie/AuthScreen";
+import GenieWorkspace from "@/components/genie/GenieWorkspace";
+
+import {
+  api,
+  FrontendApiError,
+  getDemoToken,
+  setDemoToken,
+} from "@/lib/frontend/api";
+
+import type { User } from "@/lib/frontend/types";
 
 export default function Home() {
-  return (
-    <main className="flex min-h-screen flex-col items-center justify-center bg-orange-50 px-6 text-center text-stone-900">
-      <div className="mb-6 rounded-2xl bg-orange-500 p-4 text-white">
-        <Sparkles size={40} />
-      </div>
+  const [user, setUser] = useState<User | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
-      <h1 className="text-5xl font-bold tracking-tight">
-        Twiggy <span className="text-orange-500">Genie</span>
-      </h1>
+  useEffect(() => {
+    let active = true;
 
-      <p className="mt-4 max-w-lg text-lg text-stone-600">
-        Your food, your preferences, your personal AI.
-      </p>
-    </main>
+    async function restoreSession() {
+      try {
+        let result: { user: User };
+
+        try {
+          result = await api<{ user: User }>("/api/profile");
+        } catch (error) {
+          if (
+            getDemoToken() &&
+            error instanceof FrontendApiError &&
+            error.status === 401
+          ) {
+            setDemoToken(null);
+            result = await api<{ user: User }>("/api/profile");
+          } else {
+            throw error;
+          }
+        }
+
+        if (active) setUser(result.user);
+      } catch (error) {
+        if (
+          active &&
+          !(error instanceof FrontendApiError && error.status === 401)
+        ) {
+          setError("Could not connect to Twiggy Genie. Please retry.");
+        }
+      } finally {
+        if (active) setLoading(false);
+      }
+    }
+
+    void restoreSession();
+
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  if (loading) {
+    return (
+      <main className="loading-screen">
+        <LoaderCircle className="spin" size={32} />
+        <p>Loading Twiggy Genie...</p>
+      </main>
+    );
+  }
+
+  if (error) {
+    return (
+      <main className="loading-screen">
+        <p className="error-banner">{error}</p>
+        <button
+          className="primary-button compact-button"
+          onClick={() => window.location.reload()}
+        >
+          Retry
+        </button>
+      </main>
+    );
+  }
+
+  return user ? (
+    <GenieWorkspace
+      key={user.id}
+      user={user}
+      onUpdated={setUser}
+      onLogout={() => setUser(null)}
+    />
+  ) : (
+    <AuthScreen onAuthenticated={setUser} />
   );
 }
