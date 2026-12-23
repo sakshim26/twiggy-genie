@@ -150,3 +150,91 @@ export async function streamGenie(
     reader.releaseLock();
   }
 }
+
+export async function streamOrder(
+  orderId: string,
+  onOrder: (order: import("./types").TrackedOrder) => void,
+  signal: AbortSignal,
+): Promise<boolean> {
+  const response = await fetch(
+    `/api/orders/stream?order_id=${encodeURIComponent(orderId)}`,
+    {
+      method: "GET",
+      headers: requestHeaders({
+        Accept: "text/event-stream",
+      }),
+      credentials: "same-origin",
+      cache: "no-store",
+      signal: AbortSignal.any([
+        signal,
+        AbortSignal.timeout(55000),
+      ]),
+    },
+  );
+
+  if (!response.ok) {
+    throw await responseError(response);
+  }
+
+  if (!response.body) {
+    throw new Error("Order tracking stream is unavailable.");
+  }
+
+  const reader = response.body.getReader();
+  const decoder = new TextDecoder();
+
+  let buffer = "";
+  let terminal = false;
+  let ended = false;
+
+  function processFrame(frame: string) {
+    const data = frame
+      .split(/\r?\n/)
+      .filter(line => line.startsWith("data:"))
+      .map(line => line.slice(5).trim())
+      .join("\n");
+
+    if (!data) return;
+
+    const event = JSON.parse(data);
+
+    if (event.type === "order") {
+      onOrder(event.order);
+    } else if (event.type === "end") {
+      terminal = Boolean(event.terminal);
+      ended = true;
+    } else if (event.type === "error") {
+      throw new Error(event.message);
+    }
+  }
+
+  try {
+    while (true) {
+      const result = await reader.read();
+
+      if (result.done) break;
+
+      buffer += decoder.decode(result.value, { stream: true });
+
+      const frames = buffer.split(/\r?\n\r?\n/);
+      buffer = frames.pop() ?? "";
+
+      for (const frame of frames) {
+        processFrame(frame);
+      }
+    }
+
+    buffer += decoder.decode();
+
+    if (buffer.trim()) processFrame(buffer);
+
+    if (!ended && !signal.aborted) {
+      throw new Error("Order tracking connection interrupted.");
+    }
+
+    return terminal;
+  } finally {
+    await reader.cancel().catch(() => {});
+    reader.releaseLock();
+  }
+}

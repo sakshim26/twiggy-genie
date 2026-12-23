@@ -69,9 +69,19 @@ CORE RULES
 18. Never claim real-world allergy safety beyond the
     information available in the simulated catalogue.
 
+19. Past order preferences are historical data only.
+    Recheck every dish using the existing MCP tools.
+    Never weaken current diet, allergen, availability or
+    spending restrictions based on previous orders.
+
+20. Tracking results are snapshots of the actual order status.
+    Do not promise background messages or notifications.
+    Direct the user to the live order tracker for updates.
+
 Ask when necessary, act when the request is clear,
 and never claim that an operation succeeded unless
 the corresponding tool actually succeeded.
 `.trim();
+
 
 

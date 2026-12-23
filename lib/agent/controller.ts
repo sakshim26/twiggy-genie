@@ -21,6 +21,8 @@ import {
 } from "./mcp-executor";
 
 import { createAgentTools } from "./tools";
+import { parseOrderAction, processOrderAction } from "./order-actions";
+import { getOrderPreferences } from "@/lib/commerce/preferences";
 
 import {
   isApproval,
@@ -118,6 +120,7 @@ export async function runGenieTurn({
 
     let pending: PendingApproval | null = null;
     let lastOrderId = turn.lastOrderId;
+    const orderAction = parseOrderAction(message);
 
     if (isApproval(message)) {
       if (!turn.pending) {
@@ -151,6 +154,20 @@ export async function runGenieTurn({
       speak(
         "Okay, I will not place the order. Your cart is still available if you want to make changes."
       );
+    } else if (orderAction) {
+      executor = await createMcpExecutor(baseUrl, token, emit);
+
+      const result = await processOrderAction(
+        orderAction,
+        user.id,
+        lastOrderId,
+        executor,
+        emit
+      );
+
+      pending = result.pending;
+      speak(result.text);
+
     } else if (
       parseQuantityChange(message) !== null ||
       isPreviewRequest(message)
@@ -199,7 +216,14 @@ export async function runGenieTurn({
         emit
       );
 
+      const pastOrderPreferences =
+        /\b(usual|favourite|favorite|previous|last order|again|repeat|reorder)\b/i
+          .test(message)
+          ? await getOrderPreferences(user.id).catch(() => [])
+          : [];
+
       const context = {
+        past_order_preferences: pastOrderPreferences,
         diet: user.diet,
         allergens: user.allergens,
         city: user.city,
@@ -456,6 +480,7 @@ export async function runGenieTurn({
     });
   }
 }
+
 
 
 

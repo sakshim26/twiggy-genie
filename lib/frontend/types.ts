@@ -104,3 +104,46 @@ export function dietLabel(diet: Diet) {
   return DIETS.find(item => item.value === diet)?.label ?? diet;
 }
 
+
+export type OrderStatus =
+  | "PLACED"
+  | "ACCEPTED"
+  | "PREPARING"
+  | "OUT_FOR_DELIVERY"
+  | "DELIVERED"
+  | "CANCELLED";
+
+export interface OrderSummary {
+  order_id: string;
+  status: OrderStatus;
+  total: number;
+  delivery_eta_minutes: number;
+  placed_at: string;
+  cancelled_at: string | null;
+}
+
+export interface TrackedOrder extends OrderSummary {
+  items: {
+    dish_id: string;
+    restaurant_id: string;
+    dish_name: string;
+    quantity: number;
+    unit_price: number;
+  }[];
+
+  events: {
+    status: OrderStatus;
+    created_at: string;
+  }[];
+
+  simulated: boolean;
+}
+
+export interface OrderPreference {
+  dish_id: string;
+  restaurant_id: string;
+  dish_name: string;
+  restaurant_name: string;
+  order_count: number;
+  last_ordered_at: string;
+}

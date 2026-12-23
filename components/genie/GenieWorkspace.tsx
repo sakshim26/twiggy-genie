@@ -29,6 +29,8 @@ import {
 import ChatPanel, { type DisplayMessage } from "./ChatPanel";
 import CartPanel from "./CartPanel";
 import ProfileFieldsForm from "./ProfileFieldsForm";
+import OrderHistory from "./OrderHistory";
+import type { OrderPreference } from "@/lib/frontend/types";
 
 interface Props {
   user: User;
@@ -46,8 +48,9 @@ export default function GenieWorkspace({
   const [pending, setPending] = useState<PendingPreview | null>(null);
   const [lastOrderId, setLastOrderId] = useState<string | null>(null);
 
-  const [view, setView] = useState<"chat" | "profile">("chat");
+  const [view, setView] = useState<"chat" | "profile" | "orders">("chat");
   const [draft, setDraft] = useState<ProfileFields>(user);
+  const [usual, setUsual] = useState<OrderPreference | null>(null);
 
   const [ready, setReady] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -103,6 +106,24 @@ export default function GenieWorkspace({
       setError("Could not load your conversation and cart.");
     });
   }, [synchronize]);
+
+  useEffect(() => {
+    let active = true;
+
+    void api<{ preferences: OrderPreference[] }>(
+      "/api/preferences/memory",
+    )
+      .then(result => {
+        if (active) setUsual(result.preferences[0] ?? null);
+      })
+      .catch(() => {
+        if (active) setUsual(null);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [user.id, lastOrderId, view]);
 
   function acquire() {
     if (lock.current) return false;
@@ -469,6 +490,16 @@ export default function GenieWorkspace({
               <SlidersHorizontal size={19} /> Preferences
             </button>
 
+            <button
+              type="button"
+              className={view === "orders" ? "nav-button active" : "nav-button"}
+              aria-current={view === "orders" ? "page" : undefined}
+              disabled={busy}
+              onClick={() => setView("orders")}
+            >
+              <ShoppingBag size={19} /> Order history
+            </button>
+
             {lastOrderId && (
               <button
                 type="button"
@@ -529,6 +560,18 @@ export default function GenieWorkspace({
             status={status}
             disabled={!ready || busy}
             onSend={sendMessage}
+            lastOrderId={lastOrderId}
+            usual={usual}
+            onOpenOrders={() => {
+              if (!busy) setView("orders");
+            }}
+          />
+        ) : view === "orders" ? (
+          <OrderHistory
+            disabled={busy}
+            onReorder={orderId => {
+              void sendMessage(`Reorder order ${orderId}`);
+            }}
           />
         ) : (
           <section className="preferences-panel">
@@ -587,5 +630,6 @@ export default function GenieWorkspace({
     </main>
   );
 }
+
 
 

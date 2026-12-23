@@ -120,3 +120,27 @@ The frontend was updated to distinguish the active spending
 limit from the default profile budget.
 
 Live automatic order notifications remain a separate feature.
+
+### Preference memory and live order tracking
+
+All intelligent ordering integration checks passed:
+
+- Explicit approval before placement.
+- SSE observed a real PLACED to ACCEPTED transition.
+- Unauthorized and cross-user tracking was rejected.
+- Deterministic tracking used zero LLM tokens.
+- Preference memory was isolated by user.
+- Reading preferences did not mutate the cart.
+- Repeat ordering generated a fresh confirmation preview.
+- Reordering did not create an additional order automatically.
+- Newly added allergen restrictions blocked an unsafe repeat order.
+
+Frontend verification:
+- Previous dish suggestion appeared after order placement.
+- Live tracking progressed to OUT_FOR_DELIVERY.
+- Order history displayed DELIVERED and CANCELLED orders.
+- Cancellation successfully updated the simulated order.
+
+Known implementation scope:
+Exact repeat-order shortcuts currently support one distinct dish.
+Multi-dish repeat orders require clarification.

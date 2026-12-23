@@ -14,7 +14,8 @@ import {
   AlertCircle,
 } from "lucide-react";
 
-import type { User, ChatMessage } from "@/lib/frontend/types";
+import type { User, ChatMessage, OrderPreference } from "@/lib/frontend/types";
+import LiveOrderCard from "./LiveOrderCard";
 
 export interface ToolTrace {
   id: string;
@@ -47,6 +48,9 @@ interface Props {
   status: string;
   onSend: (message: string) => void;
   disabled: boolean;
+  lastOrderId: string | null;
+  usual: OrderPreference | null;
+  onOpenOrders: () => void;
 }
 
 function MessageText({ content }: { content: string }) {
@@ -114,6 +118,9 @@ export default function ChatPanel({
   status,
   onSend,
   disabled,
+  lastOrderId,
+  usual,
+  onOpenOrders,
 }: Props) {
   const [input, setInput] = useState("");
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -172,6 +179,16 @@ export default function ChatPanel({
           <span /> MCP-enabled
         </span>
       </div>
+
+      {lastOrderId && (
+        <LiveOrderCard
+          key={lastOrderId}
+          orderId={lastOrderId}
+          compact
+          disabled={busy || disabled}
+          onOpenOrders={onOpenOrders}
+        />
+      )}
 
       <div
         className="chat-scroll"
@@ -282,6 +299,22 @@ export default function ChatPanel({
       </div>
 
       <div className="chat-composer">
+        {usual && (
+          <button
+            type="button"
+            className="usual-suggestion"
+            title="Prepare your previously ordered favourite"
+            disabled={busy || disabled}
+            onClick={() => onSend("Order my usual")}
+          >
+            <Sparkles size={15} />
+            <span>
+              Your usual: <strong>{usual.dish_name}</strong>
+              {" from "}{usual.restaurant_name}
+            </span>
+            <span className="usual-repeat">Repeat</span>
+          </button>
+        )}
         <form
           className="composer-box"
           onSubmit={event => {
@@ -325,4 +358,5 @@ export default function ChatPanel({
     </section>
   );
 }
+
 
