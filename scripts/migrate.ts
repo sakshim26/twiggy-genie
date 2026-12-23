@@ -1,6 +1,13 @@
 ﻿import { Client } from "pg";
-import { readFile } from "node:fs/promises";
+import { readdir, readFile } from "node:fs/promises";
 import { createHash } from "node:crypto";
+import { join } from "node:path";
+
+function hash(sql: string) {
+  return createHash("sha256")
+    .update(sql)
+    .digest("hex");
+}
 
 async function main() {
   const url = process.env.DATABASE_URL_UNPOOLED;
@@ -9,19 +16,20 @@ async function main() {
     throw new Error("DATABASE_URL_UNPOOLED is missing");
   }
 
+  const files = (await readdir("migrations"))
+    .filter((file) =>
+      /^\d{3,}_[a-zA-Z0-9_-]+\.sql$/.test(file)
+    )
+    .sort();
+
+  if (files.length === 0) {
+    throw new Error("No migration files found");
+  }
+
   const client = new Client({
     connectionString: url,
     connectionTimeoutMillis: 15000,
   });
-
-  const version = "001_init";
-  const sql = (
-    await readFile("migrations/001_init.sql", "utf8")
-  ).replace(/^\uFEFF/, "");
-
-  const checksum = createHash("sha256")
-    .update(sql)
-    .digest("hex");
 
   await client.connect();
 
@@ -40,29 +48,77 @@ async function main() {
       )
     `);
 
-    const existing = await client.query(
-      "SELECT checksum FROM schema_migrations WHERE version = $1",
-      [version]
-    );
+    for (const file of files) {
+      const version = file.replace(/\.sql$/, "");
 
-    if (existing.rowCount) {
-      if (existing.rows[0].checksum !== checksum) {
-        throw new Error("Applied migration has been modified");
+      const originalSql = (
+        await readFile(
+          join("migrations", file),
+          "utf8"
+        )
+      ).replace(/^\uFEFF/, "");
+
+      const sql = originalSql.replace(/\r\n/g, "\n");
+
+      const checksum = hash(sql);
+
+      const compatibleChecksums = new Set([
+        checksum,
+        hash(originalSql),
+        hash(sql.replace(/\n/g, "\r\n")),
+      ]);
+
+      const existing = await client.query(
+        `SELECT checksum
+         FROM schema_migrations
+         WHERE version = $1`,
+        [version]
+      );
+
+      if (existing.rowCount) {
+        if (
+          !compatibleChecksums.has(
+            existing.rows[0].checksum
+          )
+        ) {
+          throw new Error(
+            `Applied migration has been modified: ${version}`
+          );
+        }
+
+        console.log(
+          "Migration already applied:",
+          version
+        );
+
+        continue;
       }
 
-      console.log("Migration already applied:", version);
-    } else {
       await client.query(sql);
 
       await client.query(
-        "INSERT INTO schema_migrations(version, checksum) VALUES ($1, $2)",
+        `INSERT INTO schema_migrations
+         (version, checksum)
+         VALUES ($1, $2)`,
         [version, checksum]
       );
 
-      console.log("Migration applied successfully:", version);
+      console.log(
+        "Migration applied successfully:",
+        version
+      );
     }
 
     await client.query("COMMIT");
+
+    const migrations = await client.query(`
+      SELECT version, applied_at
+      FROM schema_migrations
+      ORDER BY version
+    `);
+
+    console.log("\nApplied migrations:");
+    console.table(migrations.rows);
 
     const tables = await client.query(`
       SELECT table_name
@@ -71,6 +127,7 @@ async function main() {
       ORDER BY table_name
     `);
 
+    console.log("\nDatabase tables:");
     console.table(tables.rows);
   } catch (error) {
     await client.query("ROLLBACK");
