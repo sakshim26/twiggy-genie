@@ -39,3 +39,13 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Environment secrets
+.env*
+!.env.example
+
+# Evaluation artifacts
+eval-results/
+
+# Local development
+.vercel/
