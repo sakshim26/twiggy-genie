@@ -49,3 +49,7 @@ eval-results/
 
 # Local development
 .vercel/
+
+# Official dataset
+data/*.zip
+data/twiggy_genie_v1/
