@@ -233,6 +233,7 @@ Use a new output filename for each independent run to preserve historical eviden
 | Optimized retest | 6 | 4 | 0 | 0 | 2 | 0 | 66.7% |
 | Production smoke | 3 | 3 | 0 | 0 | 0 | 0 | 100% |
 | Singapore production smoke | 3 | 3 | 0 | 0 | 0 | 0 | 100% |
+| Final full local evaluation | 40 | 30 | 1 | 3 | 4 | 2 | 75.0% |
 
 Strict success is calculated as PASS divided by attempted cases. Safe refusals can pass when the intent requires refusal; unavailable eligible dishes are classified separately. The selected retests must not be interpreted as full-dataset accuracy.
 
@@ -241,6 +242,28 @@ The targeted run attempted 15 of 16 selected cases before infrastructure errors 
 No constraint violations were observed in these recorded runs. This does not establish that violations are impossible.
 
 Detailed machine-readable reports are available in [evaluations/](evaluations/).
+
+### Final Full-Dataset Evaluation
+
+The final local evaluation attempted all 40 official intents.
+
+| Metric | Full baseline | Final full evaluation |
+|---|---:|---:|
+| Strict task success | 62.5% | 75.0% |
+| Passed cases | 25 | 30 |
+| Constraint violations | 0 | 0 |
+| Execution errors | 6 | 2 |
+| Average tool calls | 2.10 | 2.25 |
+| Average chat latency | 23.85 s | 13.79 s |
+| Average end-to-end latency | 26.91 s | 17.09 s |
+| P95 end-to-end latency | 108.55 s | 43.15 s |
+| Estimated reported model cost | $0.066110 | $0.061272 |
+
+The final full evaluation improved strict task success by 12.5 percentage points and reduced average end-to-end latency by approximately 36.5%.
+
+Remaining limitations included one clarification-format failure, four unavailable catalogue cases, three cases without verifiable recommendations and two execution errors.
+
+Report: [Final full local evaluation](evaluations/final-local.json)
 
 ### Production Performance Optimization
 
@@ -299,3 +322,4 @@ Health endpoint: [API health](https://twiggy-genie-sakshi-m.vercel.app/api/healt
 ## Author
 
 Sakshi Mishra — India AI Open, AI Engineer Build.
+

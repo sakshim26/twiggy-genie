@@ -396,3 +396,37 @@ Replaced the default Next.js README with project-specific documentation.
 Added architecture documentation and an explicit AI usage disclosure.
 
 Preserved baseline, targeted, retest and production evaluation evidence separately.
+
+## Module 13: Final Full-Dataset Evaluation
+
+Date: 2026-12-24
+
+Executed all 40 official evaluation intents against the final local application.
+
+Results:
+- PASS: 30
+- FAIL: 1
+- REVIEW: 3
+- SAFE_UNAVAILABLE: 4
+- ERROR: 2
+- Strict task success: 75%
+- Observed constraint violations: 0
+- Average observed tool calls: 2.25
+- Average chat latency: 13789.2 ms
+- Average end-to-end latency: 17086.25 ms
+- P95 end-to-end latency: 43145 ms
+- Estimated reported model cost: USD 0.06127217
+
+Compared with the original full baseline, strict task success improved from 62.5% to 75%, while average end-to-end latency decreased by approximately 36.5%.
+
+Known unresolved cases:
+- Case 4: Clarification-format failure.
+- Cases 5, 6, 15, 29: No matching eligible catalogue option.
+- Cases 7, 21: Agent execution errors.
+- Cases 16, 20, 34: No verifiable recommendation or cart result.
+
+Report: evaluations/final-local.json
+
+The final evaluation is retained without removing unsuccessful cases or combining selected retests into the full-dataset result.
+
+Status: Final full evaluation completed. Proceeding to submission preparation.
