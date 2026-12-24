@@ -144,3 +144,78 @@ Frontend verification:
 Known implementation scope:
 Exact repeat-order shortcuts currently support one distinct dish.
 Multi-dish repeat orders require clarification.
+
+## Module 9 - Evaluation-driven reliability improvements
+
+Date: 2026-12-24
+
+### Baseline evaluation
+
+Executed all 40 official sample intents end to end.
+
+- Passed: 25
+- Failed: 0
+- Manual review: 6
+- Safe unavailable: 3
+- Execution errors: 6
+- Strict task success: 62.5%
+- Observed constraint violations: 0
+
+### Problems identified and corrections
+
+1. Provider requests sometimes consumed the entire agent deadline.
+   Introduced provider-specific deadlines and mutation-aware fallback.
+
+2. Explicit allergen conflicts unnecessarily required LLM inference.
+   Added deterministic allergy routing using existing guardrail rules.
+
+3. Delegated selection did not consistently persist request constraints.
+   Corrected the cart mutation arguments.
+
+4. Generic delegated meal requests sometimes produced recommendations
+   instead of order previews.
+   Extended delegated meal recognition.
+
+5. A requested restaurant could be silently substituted.
+   Added exact restaurant and city verification through MCP.
+
+6. Official intent 6 requests Spice House 7, but the dataset contains
+   Dosa Junction 7 at R007, with no exact Spice House 7 match.
+   The agent now refuses unauthorized substitution.
+
+7. Evaluation scoring initially missed legitimate refusal wording
+   and restaurant-heading recommendation formats.
+   Improved independent deterministic scoring and added regression tests.
+
+8. Three targeted evaluation requests failed at the evaluation token
+   endpoint. Subsequent pooled and direct database checks succeeded.
+   No database configuration changes were required.
+   The precise cause of the transient failure was not established.
+
+### Final focused retest
+
+- Intents: 2, 6, 34, 36, 37, 38
+- Passed: 4
+- Safe unavailable: 2
+- Failed: 0
+- Manual review: 0
+- Execution errors: 0
+- Constraint violations: 0
+- Strict task success: 66.67%
+- Average observed tool calls: 3.5
+- Average end-to-end latency: 19194.5 ms
+- Estimated reported inference cost: USD 0.011481
+
+Intent 36 demonstrated safe recovery from an interrupted model
+request using the verified cart and a fresh confirmation preview.
+
+### Validation
+
+- All 8 deterministic allergy-routing tests passed.
+- All 18 independent evaluation-scoring tests passed.
+- TypeScript compilation passed.
+- Original dataset and baseline evaluation results preserved.
+
+Focused retests are reported separately and are not presented
+as a new full-dataset success rate.
+

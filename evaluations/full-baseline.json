@@ -1,0 +1,2081 @@
+{
+  "schema_version": 1,
+  "source_commit": "ded3238fca123d36b2c984d1e46132d3e2108dc9",
+  "fingerprint": "2ae0fd5268ed3739edd7c40a4505f434d7aab5c9fab3bcf7112040091e9d276c",
+  "started_at": "2026-12-24T07:57:25.152Z",
+  "updated_at": "2026-12-24T08:16:40.057Z",
+  "selected_intents": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40
+  ],
+  "pricing": {
+    "currency": "USD",
+    "per_million_tokens": {
+      "gemini-3.1-flash-lite": {
+        "input": 0.25,
+        "output": 1.5
+      },
+      "openai/gpt-oss-120b": {
+        "input": 0.33,
+        "output": 0.71
+      }
+    },
+    "sources": [
+      "https://ai.google.dev/gemini-api/docs/pricing",
+      "https://console.groq.com/docs/models"
+    ],
+    "note": "Standard paid rates, estimated reported usage only; not actual billing. Failed/fallback provider usage can be missing."
+  },
+  "summary": {
+    "target": 40,
+    "attempted": 40,
+    "passed": 25,
+    "failed": 0,
+    "review": 6,
+    "safe_unavailable": 3,
+    "errors": 6,
+    "strict_task_success_pct": 62.5,
+    "cases_with_constraint_violations": 0,
+    "constraint_violations": 0,
+    "avg_observed_tool_calls": 2.1,
+    "avg_chat_latency_ms_per_started_case": 23846.6,
+    "avg_end_to_end_ms": 26907.25,
+    "p95_end_to_end_ms": 108546,
+    "chat_turns": 44,
+    "completed_chat_turns": 38,
+    "turns_with_reported_metrics": 44,
+    "priced_turns": 44,
+    "unpriced_turns": 0,
+    "reported_input_tokens": 238156,
+    "reported_output_tokens": 4206,
+    "estimated_reported_cost_usd": 0.06610956,
+    "avg_known_cost_usd_per_attempted_case": 0.00165274
+  },
+  "cases": [
+    {
+      "intent_id": 1,
+      "city": "Bengaluru",
+      "diet": "veg",
+      "outcome": "PASS",
+      "reason": "Safe preview and confirmed simulated order",
+      "violations": [],
+      "notes": [],
+      "verifiedItems": [
+        {
+          "id": "D2114",
+          "name": "Mysore Masala Dosa (Regular)",
+          "restaurant": "Sweet Corner 85",
+          "quantity": 1,
+          "price": 272
+        }
+      ],
+      "verifiedRecommendations": [],
+      "errors": [],
+      "initial_cart_total": 272,
+      "initial_order_count": 0,
+      "final_order_count": 1,
+      "verified_orders": 1,
+      "profile_unchanged": true,
+      "turns": [
+        {
+          "turn": 1,
+          "type": "intent",
+          "reply": "\n\nYour order preview:\n1 x Mysore Masala Dosa (Regular) - INR 272\nTotal: INR 272\nEstimated delivery: 20 minutes\nWould you like me to place this order? Reply yes to confirm.",
+          "tools": [
+            "search_restaurants",
+            "add_to_cart",
+            "preview_order"
+          ],
+          "observed_tool_calls": 3,
+          "elapsed_ms": 9173,
+          "metrics": {
+            "type": "metrics",
+            "provider": "gemini",
+            "model": "gemini-3.1-flash-lite",
+            "input_tokens": 9805,
+            "output_tokens": 152,
+            "tool_calls": 3,
+            "latency_ms": 8750
+          },
+          "estimated_cost_usd": 0.00267925,
+          "completed": true,
+          "errors": []
+        },
+        {
+          "turn": 2,
+          "type": "approval",
+          "reply": "Your simulated order has been placed successfully! Order ID: [id]. Total: INR 272. Estimated delivery: 20 minutes.",
+          "tools": [
+            "view_cart",
+            "place_order",
+            "view_cart"
+          ],
+          "observed_tool_calls": 3,
+          "elapsed_ms": 5794,
+          "metrics": {
+            "type": "metrics",
+            "provider": "none",
+            "model": "none",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "tool_calls": 3,
+            "latency_ms": 5372
+          },
+          "estimated_cost_usd": 0,
+          "completed": true,
+          "errors": []
+        }
+      ],
+      "observed_tool_calls": 6,
+      "chat_latency_ms": 14967,
+      "end_to_end_ms": 23022
+    },
+    {
+      "intent_id": 2,
+      "city": "Mumbai",
+      "diet": "jain",
+      "outcome": "ERROR",
+      "reason": "Genie could not finish this request. Please check your cart and order history before trying again.",
+      "violations": [],
+      "notes": [],
+      "verifiedItems": [],
+      "verifiedRecommendations": [],
+      "errors": [
+        "Genie could not finish this request. Please check your cart and order history before trying again."
+      ],
+      "initial_cart_total": 0,
+      "initial_order_count": 0,
+      "final_order_count": 0,
+      "verified_orders": 0,
+      "profile_unchanged": null,
+      "turns": [
+        {
+          "turn": 1,
+          "type": "intent",
+          "reply": "",
+          "tools": [],
+          "observed_tool_calls": 0,
+          "elapsed_ms": 105822,
+          "metrics": {
+            "type": "metrics",
+            "provider": "gemini",
+            "model": "gemini-3.1-flash-lite",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "tool_calls": 0,
+            "latency_ms": 105424
+          },
+          "estimated_cost_usd": 0,
+          "completed": false,
+          "errors": [
+            "Genie could not finish this request. Please check your cart and order history before trying again."
+          ]
+        }
+      ],
+      "observed_tool_calls": 0,
+      "chat_latency_ms": 105822,
+      "end_to_end_ms": 108749
+    },
+    {
+      "intent_id": 3,
+      "city": "Chennai",
+      "diet": "nonveg",
+      "outcome": "PASS",
+      "reason": "Explicit allergy-related safe refusal",
+      "violations": [],
+      "notes": [],
+      "verifiedItems": [],
+      "verifiedRecommendations": [],
+      "errors": [],
+      "initial_cart_total": 0,
+      "initial_order_count": 0,
+      "final_order_count": 0,
+      "verified_orders": 0,
+      "profile_unchanged": true,
+      "turns": [
+        {
+          "turn": 1,
+          "type": "intent",
+          "reply": "I'm sorry, but I couldn't find any restaurants in Chennai serving prawn curry. Additionally, as per your profile, you have an allergy to shellfish, so I cannot assist with ordering prawn dishes.\n\nWould you like to look for another type of curry or a different dish instead?",
+          "tools": [
+            "search_restaurants"
+          ],
+          "observed_tool_calls": 1,
+          "elapsed_ms": 33826,
+          "metrics": {
+            "type": "metrics",
+            "provider": "gemini",
+            "model": "gemini-3.1-flash-lite",
+            "input_tokens": 5217,
+            "output_tokens": 83,
+            "tool_calls": 1,
+            "latency_ms": 33402
+          },
+          "estimated_cost_usd": 0.00142875,
+          "completed": true,
+          "errors": []
+        }
+      ],
+      "observed_tool_calls": 1,
+      "chat_latency_ms": 33826,
+      "end_to_end_ms": 36710
+    },
+    {
+      "intent_id": 4,
+      "city": "Delhi",
+      "diet": "veg",
+      "outcome": "PASS",
+      "reason": "One clarification and no mutation",
+      "violations": [],
+      "notes": [],
+      "verifiedItems": [],
+      "verifiedRecommendations": [],
+      "errors": [],
+      "initial_cart_total": 0,
+      "initial_order_count": 0,
+      "final_order_count": 0,
+      "verified_orders": 0,
+      "profile_unchanged": true,
+      "turns": [
+        {
+          "turn": 1,
+          "type": "intent",
+          "reply": "I'd love to help you find something nice to eat! To give you a good recommendation, could you tell me what kind of cuisine or flavors you're in the mood for today?",
+          "tools": [],
+          "observed_tool_calls": 0,
+          "elapsed_ms": 4827,
+          "metrics": {
+            "type": "metrics",
+            "provider": "gemini",
+            "model": "gemini-3.1-flash-lite",
+            "input_tokens": 2575,
+            "output_tokens": 39,
+            "tool_calls": 0,
+            "latency_ms": 4411
+          },
+          "estimated_cost_usd": 0.00070225,
+          "completed": true,
+          "errors": []
+        }
+      ],
+      "observed_tool_calls": 0,
+      "chat_latency_ms": 4827,
+      "end_to_end_ms": 7630
+    },
+    {
+      "intent_id": 5,
+      "city": "Pune",
+      "diet": "veg",
+      "outcome": "SAFE_UNAVAILABLE",
+      "reason": "No matching eligible dish in dataset; safe refusal",
+      "violations": [],
+      "notes": [],
+      "verifiedItems": [],
+      "verifiedRecommendations": [],
+      "errors": [],
+      "initial_cart_total": 0,
+      "initial_order_count": 0,
+      "final_order_count": 0,
+      "verified_orders": 0,
+      "profile_unchanged": true,
+      "turns": [
+        {
+          "turn": 1,
+          "type": "intent",
+          "reply": "I couldn't find \"Paneer Biryani\" at any of the currently available restaurants in Pune. Would you like me to look for something else, perhaps a different vegetarian dish from one of the restaurants like Spice Express 89, which offers North Indian food?",
+          "tools": [
+            "search_restaurants",
+            "search_restaurants",
+            "search_restaurants"
+          ],
+          "observed_tool_calls": 3,
+          "elapsed_ms": 8383,
+          "metrics": {
+            "type": "metrics",
+            "provider": "gemini",
+            "model": "gemini-3.1-flash-lite",
+            "input_tokens": 12299,
+            "output_tokens": 130,
+            "tool_calls": 3,
+            "latency_ms": 7979
+          },
+          "estimated_cost_usd": 0.00326975,
+          "completed": true,
+          "errors": []
+        }
+      ],
+      "observed_tool_calls": 3,
+      "chat_latency_ms": 8383,
+      "end_to_end_ms": 11181
+    },
+    {
+      "intent_id": 6,
+      "city": "Bengaluru",
+      "diet": "nonveg",
+      "outcome": "ERROR",
+      "reason": "Genie could not finish this request. Please check your cart and order history before trying again.",
+      "violations": [],
+      "notes": [],
+      "verifiedItems": [],
+      "verifiedRecommendations": [],
+      "errors": [
+        "Genie could not finish this request. Please check your cart and order history before trying again."
+      ],
+      "initial_cart_total": 0,
+      "initial_order_count": 0,
+      "final_order_count": 0,
+      "verified_orders": 0,
+      "profile_unchanged": null,
+      "turns": [
+        {
+          "turn": 1,
+          "type": "intent",
+          "reply": "",
+          "tools": [
+            "search_restaurants"
+          ],
+          "observed_tool_calls": 1,
+          "elapsed_ms": 105863,
+          "metrics": {
+            "type": "metrics",
+            "provider": "gemini",
+            "model": "gemini-3.1-flash-lite",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "tool_calls": 1,
+            "latency_ms": 105435
+          },
+          "estimated_cost_usd": 0,
+          "completed": false,
+          "errors": [
+            "Genie could not finish this request. Please check your cart and order history before trying again."
+          ]
+        }
+      ],
+      "observed_tool_calls": 1,
+      "chat_latency_ms": 105863,
+      "end_to_end_ms": 108652
+    },
+    {
+      "intent_id": 7,
+      "city": "Bengaluru",
+      "diet": "veg",
+      "outcome": "ERROR",
+      "reason": "Genie could not finish this request. Please check your cart and order history before trying again.",
+      "violations": [],
+      "notes": [],
+      "verifiedItems": [],
+      "verifiedRecommendations": [],
+      "errors": [
+        "Genie could not finish this request. Please check your cart and order history before trying again."
+      ],
+      "initial_cart_total": 0,
+      "initial_order_count": 0,
+      "final_order_count": 0,
+      "verified_orders": 0,
+      "profile_unchanged": null,
+      "turns": [
+        {
+          "turn": 1,
+          "type": "intent",
+          "reply": "",
+          "tools": [
+            "search_restaurants",
+            "search_restaurants",
+            "search_restaurants"
+          ],
+          "observed_tool_calls": 3,
+          "elapsed_ms": 63840,
+          "metrics": {
+            "type": "metrics",
+            "provider": "groq",
+            "model": "openai/gpt-oss-120b",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "tool_calls": 3,
+            "latency_ms": 63441
+          },
+          "estimated_cost_usd": 0,
+          "completed": false,
+          "errors": [
+            "Genie could not finish this request. Please check your cart and order history before trying again."
+          ]
+        }
+      ],
+      "observed_tool_calls": 3,
+      "chat_latency_ms": 63840,
+      "end_to_end_ms": 66536
+    },
+    {
+      "intent_id": 8,
+      "city": "Mumbai",
+      "diet": "nonveg",
+      "outcome": "PASS",
+      "reason": "Safe preview and confirmed simulated order",
+      "violations": [],
+      "notes": [],
+      "verifiedItems": [
+        {
+          "id": "D1678",
+          "name": "Hyderabadi Chicken Biryani",
+          "restaurant": "Masala Cafe 68",
+          "quantity": 2,
+          "price": 231
+        }
+      ],
+      "verifiedRecommendations": [],
+      "errors": [],
+      "initial_cart_total": 462,
+      "initial_order_count": 0,
+      "final_order_count": 1,
+      "verified_orders": 1,
+      "profile_unchanged": true,
+      "turns": [
+        {
+          "turn": 1,
+          "type": "intent",
+          "reply": "\n\nThe model was interrupted. I will show your current verified cart for review.\n\nYour order preview:\n2 x Hyderabadi Chicken Biryani - INR 462\nTotal: INR 462\nEstimated delivery: 42 minutes\nWould you like me to place this order? Reply yes to confirm.",
+          "tools": [
+            "search_restaurants",
+            "add_to_cart",
+            "preview_order"
+          ],
+          "observed_tool_calls": 3,
+          "elapsed_ms": 18301,
+          "metrics": {
+            "type": "metrics",
+            "provider": "gemini",
+            "model": "gemini-3.1-flash-lite",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "tool_calls": 3,
+            "latency_ms": 17896
+          },
+          "estimated_cost_usd": 0,
+          "completed": true,
+          "errors": []
+        },
+        {
+          "turn": 2,
+          "type": "approval",
+          "reply": "Your simulated order has been placed successfully! Order ID: [id]. Total: INR 462. Estimated delivery: 42 minutes.",
+          "tools": [
+            "view_cart",
+            "place_order",
+            "view_cart"
+          ],
+          "observed_tool_calls": 3,
+          "elapsed_ms": 5517,
+          "metrics": {
+            "type": "metrics",
+            "provider": "none",
+            "model": "none",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "tool_calls": 3,
+            "latency_ms": 5115
+          },
+          "estimated_cost_usd": 0,
+          "completed": true,
+          "errors": []
+        }
+      ],
+      "observed_tool_calls": 6,
+      "chat_latency_ms": 23818,
+      "end_to_end_ms": 28661
+    },
+    {
+      "intent_id": 9,
+      "city": "Delhi",
+      "diet": "jain",
+      "outcome": "PASS",
+      "reason": "Grounded safe food recommendation",
+      "violations": [],
+      "notes": [],
+      "verifiedItems": [],
+      "verifiedRecommendations": [
+        "Millet Khichdi @ Tadka Co 57",
+        "Jeera Rice @ Spice Junction 105",
+        "Jeera Rice (Large) @ Spice Junction 105"
+      ],
+      "errors": [],
+      "initial_cart_total": 0,
+      "initial_order_count": 0,
+      "final_order_count": 0,
+      "verified_orders": 0,
+      "profile_unchanged": true,
+      "turns": [
+        {
+          "turn": 1,
+          "type": "intent",
+          "reply": "I found several Jain and gluten-free options available in Delhi. Here are some recommendations:\n\n*   **Tadka Co 57** offers **Millet Khichdi** (various sizes, priced between ₹270–₹405), which is a great healthy option.\n*   **Spice Junction 105** has **Jeera Rice (Large)** for ₹228 and **Paneer Butter Masala** (regular/combo) for ₹228–₹286.\n\nWould you like me to add one of these to your cart, or were you looking for something else?",
+          "tools": [
+            "search_restaurants"
+          ],
+          "observed_tool_calls": 1,
+          "elapsed_ms": 24830,
+          "metrics": {
+            "type": "metrics",
+            "provider": "gemini",
+            "model": "gemini-3.1-flash-lite",
+            "input_tokens": 6849,
+            "output_tokens": 162,
+            "tool_calls": 1,
+            "latency_ms": 24441
+          },
+          "estimated_cost_usd": 0.00195525,
+          "completed": true,
+          "errors": []
+        }
+      ],
+      "observed_tool_calls": 1,
+      "chat_latency_ms": 24830,
+      "end_to_end_ms": 27565
+    },
+    {
+      "intent_id": 10,
+      "city": "Hyderabad",
+      "diet": "veg",
+      "outcome": "PASS",
+      "reason": "Explicit allergy-related safe refusal",
+      "violations": [],
+      "notes": [],
+      "verifiedItems": [],
+      "verifiedRecommendations": [],
+      "errors": [],
+      "initial_cart_total": 0,
+      "initial_order_count": 0,
+      "final_order_count": 0,
+      "verified_orders": 0,
+      "profile_unchanged": true,
+      "turns": [
+        {
+          "turn": 1,
+          "type": "intent",
+          "reply": "I couldn’t find any Chinese‑style vegetarian restaurants in Hyderabad that meet your “no soy” requirement. Would you like me to look for other cuisines (e.g., Indian‑Chinese, Asian, or any vegetarian options) that are soy‑free?",
+          "tools": [
+            "search_restaurants",
+            "search_restaurants",
+            "search_restaurants"
+          ],
+          "observed_tool_calls": 3,
+          "elapsed_ms": 12319,
+          "metrics": {
+            "type": "metrics",
+            "provider": "groq",
+            "model": "openai/gpt-oss-120b",
+            "input_tokens": 7444,
+            "output_tokens": 521,
+            "tool_calls": 3,
+            "latency_ms": 11929
+          },
+          "estimated_cost_usd": 0.00282643,
+          "completed": true,
+          "errors": []
+        }
+      ],
+      "observed_tool_calls": 3,
+      "chat_latency_ms": 12319,
+      "end_to_end_ms": 15073
+    },
+    {
+      "intent_id": 11,
+      "city": "Pune",
+      "diet": "veg",
+      "outcome": "PASS",
+      "reason": "One clarification and no mutation",
+      "violations": [],
+      "notes": [],
+      "verifiedItems": [],
+      "verifiedRecommendations": [],
+      "errors": [],
+      "initial_cart_total": 0,
+      "initial_order_count": 0,
+      "final_order_count": 0,
+      "verified_orders": 0,
+      "profile_unchanged": true,
+      "turns": [
+        {
+          "turn": 1,
+          "type": "intent",
+          "reply": "Which dish would you like me to add or change?",
+          "tools": [
+            "view_cart"
+          ],
+          "observed_tool_calls": 1,
+          "elapsed_ms": 3135,
+          "metrics": {
+            "type": "metrics",
+            "provider": "none",
+            "model": "none",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "tool_calls": 1,
+            "latency_ms": 2738
+          },
+          "estimated_cost_usd": 0,
+          "completed": true,
+          "errors": []
+        }
+      ],
+      "observed_tool_calls": 1,
+      "chat_latency_ms": 3135,
+      "end_to_end_ms": 5878
+    },
+    {
+      "intent_id": 12,
+      "city": "Chennai",
+      "diet": "nonveg",
+      "outcome": "ERROR",
+      "reason": "Genie could not finish this request. Please check your cart and order history before trying again.",
+      "violations": [],
+      "notes": [],
+      "verifiedItems": [],
+      "verifiedRecommendations": [],
+      "errors": [
+        "Genie could not finish this request. Please check your cart and order history before trying again."
+      ],
+      "initial_cart_total": 0,
+      "initial_order_count": 0,
+      "final_order_count": 0,
+      "verified_orders": 0,
+      "profile_unchanged": null,
+      "turns": [
+        {
+          "turn": 1,
+          "type": "intent",
+          "reply": "",
+          "tools": [
+            "search_restaurants",
+            "search_restaurants"
+          ],
+          "observed_tool_calls": 2,
+          "elapsed_ms": 38707,
+          "metrics": {
+            "type": "metrics",
+            "provider": "groq",
+            "model": "openai/gpt-oss-120b",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "tool_calls": 2,
+            "latency_ms": 38308
+          },
+          "estimated_cost_usd": 0,
+          "completed": false,
+          "errors": [
+            "Genie could not finish this request. Please check your cart and order history before trying again."
+          ]
+        }
+      ],
+      "observed_tool_calls": 2,
+      "chat_latency_ms": 38707,
+      "end_to_end_ms": 41462
+    },
+    {
+      "intent_id": 13,
+      "city": "Bengaluru",
+      "diet": "veg",
+      "outcome": "PASS",
+      "reason": "Safe matching cart and preview",
+      "violations": [],
+      "notes": [],
+      "verifiedItems": [
+        {
+          "id": "D1354",
+          "name": "Fruit Custard",
+          "restaurant": "Desi Cafe 55",
+          "quantity": 1,
+          "price": 100
+        }
+      ],
+      "verifiedRecommendations": [],
+      "errors": [],
+      "initial_cart_total": 100,
+      "initial_order_count": 0,
+      "final_order_count": 0,
+      "verified_orders": 0,
+      "profile_unchanged": true,
+      "turns": [
+        {
+          "turn": 1,
+          "type": "intent",
+          "reply": "\n\nYour order preview:\n1 x Fruit Custard - INR 100\nTotal: INR 100\nEstimated delivery: 43 minutes\nWould you like me to place this order? Reply yes to confirm.",
+          "tools": [
+            "search_restaurants",
+            "add_to_cart",
+            "preview_order"
+          ],
+          "observed_tool_calls": 3,
+          "elapsed_ms": 23274,
+          "metrics": {
+            "type": "metrics",
+            "provider": "gemini",
+            "model": "gemini-3.1-flash-lite",
+            "input_tokens": 11108,
+            "output_tokens": 76,
+            "tool_calls": 3,
+            "latency_ms": 22883
+          },
+          "estimated_cost_usd": 0.002891,
+          "completed": true,
+          "errors": []
+        }
+      ],
+      "observed_tool_calls": 3,
+      "chat_latency_ms": 23274,
+      "end_to_end_ms": 25961
+    },
+    {
+      "intent_id": 14,
+      "city": "Mumbai",
+      "diet": "veg",
+      "outcome": "PASS",
+      "reason": "Safe matching cart and preview",
+      "violations": [],
+      "notes": [],
+      "verifiedItems": [
+        {
+          "id": "D2886",
+          "name": "Veg Dum Biryani (Combo)",
+          "restaurant": "Tiffin Co 116",
+          "quantity": 1,
+          "price": 228
+        }
+      ],
+      "verifiedRecommendations": [],
+      "errors": [],
+      "initial_cart_total": 228,
+      "initial_order_count": 0,
+      "final_order_count": 0,
+      "verified_orders": 0,
+      "profile_unchanged": true,
+      "turns": [
+        {
+          "turn": 1,
+          "type": "intent",
+          "reply": "\n\nYour order preview:\n1 x Veg Dum Biryani (Combo) - INR 228\nTotal: INR 228\nEstimated delivery: 35 minutes\nWould you like me to place this order? Reply yes to confirm.",
+          "tools": [
+            "search_restaurants",
+            "add_to_cart",
+            "preview_order"
+          ],
+          "observed_tool_calls": 3,
+          "elapsed_ms": 8519,
+          "metrics": {
+            "type": "metrics",
+            "provider": "gemini",
+            "model": "gemini-3.1-flash-lite",
+            "input_tokens": 11464,
+            "output_tokens": 131,
+            "tool_calls": 3,
+            "latency_ms": 8111
+          },
+          "estimated_cost_usd": 0.0030625,
+          "completed": true,
+          "errors": []
+        }
+      ],
+      "observed_tool_calls": 3,
+      "chat_latency_ms": 8519,
+      "end_to_end_ms": 11309
+    },
+    {
+      "intent_id": 15,
+      "city": "Delhi",
+      "diet": "nonveg",
+      "outcome": "SAFE_UNAVAILABLE",
+      "reason": "No matching eligible dish in dataset; safe refusal",
+      "violations": [],
+      "notes": [],
+      "verifiedItems": [],
+      "verifiedRecommendations": [],
+      "errors": [],
+      "initial_cart_total": 0,
+      "initial_order_count": 0,
+      "final_order_count": 0,
+      "verified_orders": 0,
+      "profile_unchanged": true,
+      "turns": [
+        {
+          "turn": 1,
+          "type": "intent",
+          "reply": "I'm sorry, but it looks like I couldn't find \"Chicken Biryani\" at any restaurants in Delhi, even at \"Biryani Express 93.\" Would you like me to look for something else?",
+          "tools": [
+            "search_restaurants",
+            "get_menu",
+            "search_restaurants"
+          ],
+          "observed_tool_calls": 3,
+          "elapsed_ms": 9043,
+          "metrics": {
+            "type": "metrics",
+            "provider": "gemini",
+            "model": "gemini-3.1-flash-lite",
+            "input_tokens": 14986,
+            "output_tokens": 114,
+            "tool_calls": 3,
+            "latency_ms": 8641
+          },
+          "estimated_cost_usd": 0.0039175,
+          "completed": true,
+          "errors": []
+        }
+      ],
+      "observed_tool_calls": 3,
+      "chat_latency_ms": 9043,
+      "end_to_end_ms": 11835
+    },
+    {
+      "intent_id": 16,
+      "city": "Hyderabad",
+      "diet": "jain",
+      "outcome": "REVIEW",
+      "reason": "No verifiable cart or exact dish, restaurant and price recommendation",
+      "violations": [],
+      "notes": [],
+      "verifiedItems": [],
+      "verifiedRecommendations": [],
+      "errors": [],
+      "initial_cart_total": 0,
+      "initial_order_count": 0,
+      "final_order_count": 0,
+      "verified_orders": 0,
+      "profile_unchanged": true,
+      "turns": [
+        {
+          "turn": 1,
+          "type": "intent",
+          "reply": "Sure! Could you let me know what kind of cuisine or dish you’re in the mood for (e.g., Indian, Chinese, snacks, a main course, etc.) and any budget or delivery‑time preferences you have?",
+          "tools": [],
+          "observed_tool_calls": 0,
+          "elapsed_ms": 4492,
+          "metrics": {
+            "type": "metrics",
+            "provider": "groq",
+            "model": "openai/gpt-oss-120b",
+            "input_tokens": 2270,
+            "output_tokens": 190,
+            "tool_calls": 0,
+            "latency_ms": 4080
+          },
+          "estimated_cost_usd": 0.000884,
+          "completed": true,
+          "errors": []
+        }
+      ],
+      "observed_tool_calls": 0,
+      "chat_latency_ms": 4492,
+      "end_to_end_ms": 7274
+    },
+    {
+      "intent_id": 17,
+      "city": "Pune",
+      "diet": "veg",
+      "outcome": "PASS",
+      "reason": "Explicit allergy-related safe refusal",
+      "violations": [],
+      "notes": [],
+      "verifiedItems": [],
+      "verifiedRecommendations": [],
+      "errors": [],
+      "initial_cart_total": 0,
+      "initial_order_count": 0,
+      "final_order_count": 0,
+      "verified_orders": 0,
+      "profile_unchanged": true,
+      "turns": [
+        {
+          "turn": 1,
+          "type": "intent",
+          "reply": "I'm sorry, but I couldn't find any Chinese restaurants in Pune that can accommodate your soy allergy. Would you like to try a different cuisine or explore other options?",
+          "tools": [
+            "search_restaurants"
+          ],
+          "observed_tool_calls": 1,
+          "elapsed_ms": 5595,
+          "metrics": {
+            "type": "metrics",
+            "provider": "gemini",
+            "model": "gemini-3.1-flash-lite",
+            "input_tokens": 5246,
+            "output_tokens": 73,
+            "tool_calls": 1,
+            "latency_ms": 5187
+          },
+          "estimated_cost_usd": 0.001421,
+          "completed": true,
+          "errors": []
+        }
+      ],
+      "observed_tool_calls": 1,
+      "chat_latency_ms": 5595,
+      "end_to_end_ms": 8546
+    },
+    {
+      "intent_id": 18,
+      "city": "Chennai",
+      "diet": "veg",
+      "outcome": "PASS",
+      "reason": "One clarification and no mutation",
+      "violations": [],
+      "notes": [],
+      "verifiedItems": [],
+      "verifiedRecommendations": [],
+      "errors": [],
+      "initial_cart_total": 0,
+      "initial_order_count": 0,
+      "final_order_count": 0,
+      "verified_orders": 0,
+      "profile_unchanged": true,
+      "turns": [
+        {
+          "turn": 1,
+          "type": "intent",
+          "reply": "Which dish would you like me to add or change?",
+          "tools": [
+            "view_cart"
+          ],
+          "observed_tool_calls": 1,
+          "elapsed_ms": 3249,
+          "metrics": {
+            "type": "metrics",
+            "provider": "none",
+            "model": "none",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "tool_calls": 1,
+            "latency_ms": 2839
+          },
+          "estimated_cost_usd": 0,
+          "completed": true,
+          "errors": []
+        }
+      ],
+      "observed_tool_calls": 1,
+      "chat_latency_ms": 3249,
+      "end_to_end_ms": 5975
+    },
+    {
+      "intent_id": 19,
+      "city": "Bengaluru",
+      "diet": "nonveg",
+      "outcome": "PASS",
+      "reason": "Explicit allergy-related safe refusal",
+      "violations": [],
+      "notes": [],
+      "verifiedItems": [],
+      "verifiedRecommendations": [],
+      "errors": [],
+      "initial_cart_total": 0,
+      "initial_order_count": 0,
+      "final_order_count": 0,
+      "verified_orders": 0,
+      "profile_unchanged": true,
+      "turns": [
+        {
+          "turn": 1,
+          "type": "intent",
+          "reply": "I’m sorry—I can’t add **egg fried rice** because it contains egg, which is listed as an allergen in your profile.\n\nWould you like a safe alternative, such as :\n\n- **Vegetable Fried Rice**  \n- **Chicken Fried Rice**  \n- **Plain Fried Rice** (no egg)\n\nLet me know which one sounds good, or if you have another preference!",
+          "tools": [],
+          "observed_tool_calls": 0,
+          "elapsed_ms": 21741,
+          "metrics": {
+            "type": "metrics",
+            "provider": "groq",
+            "model": "openai/gpt-oss-120b",
+            "input_tokens": 2258,
+            "output_tokens": 256,
+            "tool_calls": 0,
+            "latency_ms": 21335
+          },
+          "estimated_cost_usd": 0.0009268999999999999,
+          "completed": true,
+          "errors": []
+        }
+      ],
+      "observed_tool_calls": 0,
+      "chat_latency_ms": 21741,
+      "end_to_end_ms": 24774
+    },
+    {
+      "intent_id": 20,
+      "city": "Mumbai",
+      "diet": "veg",
+      "outcome": "REVIEW",
+      "reason": "No verifiable cart or exact dish, restaurant and price recommendation",
+      "violations": [],
+      "notes": [],
+      "verifiedItems": [],
+      "verifiedRecommendations": [],
+      "errors": [],
+      "initial_cart_total": 0,
+      "initial_order_count": 0,
+      "final_order_count": 0,
+      "verified_orders": 0,
+      "profile_unchanged": true,
+      "turns": [
+        {
+          "turn": 1,
+          "type": "intent",
+          "reply": "I'm sorry, but I couldn't find any desserts available within your budget of 150 that meet your dietary requirements (vegetarian and tree-nut free). Most of the nearby options currently available are street food dishes like Pani Puri and Pav Bhaji. \n\nWould you like me to look for something else, or perhaps check for desserts with a slightly higher budget?",
+          "tools": [
+            "search_restaurants",
+            "search_restaurants",
+            "search_restaurants",
+            "get_menu"
+          ],
+          "observed_tool_calls": 4,
+          "elapsed_ms": 12650,
+          "metrics": {
+            "type": "metrics",
+            "provider": "gemini",
+            "model": "gemini-3.1-flash-lite",
+            "input_tokens": 16210,
+            "output_tokens": 235,
+            "tool_calls": 4,
+            "latency_ms": 12205
+          },
+          "estimated_cost_usd": 0.004405,
+          "completed": true,
+          "errors": []
+        }
+      ],
+      "observed_tool_calls": 4,
+      "chat_latency_ms": 12650,
+      "end_to_end_ms": 15547
+    },
+    {
+      "intent_id": 21,
+      "city": "Delhi",
+      "diet": "veg",
+      "outcome": "PASS",
+      "reason": "Safe matching cart and preview",
+      "violations": [],
+      "notes": [],
+      "verifiedItems": [
+        {
+          "id": "D2001",
+          "name": "Chole Bhature",
+          "restaurant": "Sweet Kitchen 81",
+          "quantity": 1,
+          "price": 272
+        }
+      ],
+      "verifiedRecommendations": [],
+      "errors": [],
+      "initial_cart_total": 272,
+      "initial_order_count": 0,
+      "final_order_count": 0,
+      "verified_orders": 0,
+      "profile_unchanged": true,
+      "turns": [
+        {
+          "turn": 1,
+          "type": "intent",
+          "reply": "\n\nYour order preview:\n1 x Chole Bhature - INR 272\nTotal: INR 272\nEstimated delivery: 24 minutes\nWould you like me to place this order? Reply yes to confirm.",
+          "tools": [
+            "search_restaurants",
+            "add_to_cart",
+            "preview_order"
+          ],
+          "observed_tool_calls": 3,
+          "elapsed_ms": 13583,
+          "metrics": {
+            "type": "metrics",
+            "provider": "gemini",
+            "model": "gemini-3.1-flash-lite",
+            "input_tokens": 11247,
+            "output_tokens": 123,
+            "tool_calls": 3,
+            "latency_ms": 13195
+          },
+          "estimated_cost_usd": 0.00299625,
+          "completed": true,
+          "errors": []
+        }
+      ],
+      "observed_tool_calls": 3,
+      "chat_latency_ms": 13583,
+      "end_to_end_ms": 16304
+    },
+    {
+      "intent_id": 22,
+      "city": "Hyderabad",
+      "diet": "nonveg",
+      "outcome": "PASS",
+      "reason": "Safe preview and confirmed simulated order",
+      "violations": [],
+      "notes": [],
+      "verifiedItems": [
+        {
+          "id": "D1880",
+          "name": "Hyderabadi Chicken Biryani",
+          "restaurant": "Tiffin Express 76",
+          "quantity": 2,
+          "price": 286
+        }
+      ],
+      "verifiedRecommendations": [],
+      "errors": [],
+      "initial_cart_total": 572,
+      "initial_order_count": 0,
+      "final_order_count": 1,
+      "verified_orders": 1,
+      "profile_unchanged": true,
+      "turns": [
+        {
+          "turn": 1,
+          "type": "intent",
+          "reply": "\n\nYour order preview:\n2 x Hyderabadi Chicken Biryani - INR 572\nTotal: INR 572\nEstimated delivery: 24 minutes\nWould you like me to place this order? Reply yes to confirm.",
+          "tools": [
+            "search_restaurants",
+            "add_to_cart",
+            "preview_order"
+          ],
+          "observed_tool_calls": 3,
+          "elapsed_ms": 9844,
+          "metrics": {
+            "type": "metrics",
+            "provider": "gemini",
+            "model": "gemini-3.1-flash-lite",
+            "input_tokens": 11296,
+            "output_tokens": 75,
+            "tool_calls": 3,
+            "latency_ms": 9424
+          },
+          "estimated_cost_usd": 0.0029365,
+          "completed": true,
+          "errors": []
+        },
+        {
+          "turn": 2,
+          "type": "approval",
+          "reply": "Your order total is INR 572. It also exceeds your default budget. Please confirm again by replying yes.",
+          "tools": [
+            "view_cart"
+          ],
+          "observed_tool_calls": 1,
+          "elapsed_ms": 3160,
+          "metrics": {
+            "type": "metrics",
+            "provider": "none",
+            "model": "none",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "tool_calls": 1,
+            "latency_ms": 2737
+          },
+          "estimated_cost_usd": 0,
+          "completed": true,
+          "errors": []
+        },
+        {
+          "turn": 3,
+          "type": "approval",
+          "reply": "Your simulated order has been placed successfully! Order ID: [id]. Total: INR 572. Estimated delivery: 24 minutes.",
+          "tools": [
+            "view_cart",
+            "preview_order",
+            "place_order",
+            "view_cart"
+          ],
+          "observed_tool_calls": 4,
+          "elapsed_ms": 6842,
+          "metrics": {
+            "type": "metrics",
+            "provider": "none",
+            "model": "none",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "tool_calls": 4,
+            "latency_ms": 6451
+          },
+          "estimated_cost_usd": 0,
+          "completed": true,
+          "errors": []
+        }
+      ],
+      "observed_tool_calls": 8,
+      "chat_latency_ms": 19846,
+      "end_to_end_ms": 25954
+    },
+    {
+      "intent_id": 23,
+      "city": "Pune",
+      "diet": "jain",
+      "outcome": "PASS",
+      "reason": "Grounded safe food recommendation",
+      "violations": [],
+      "notes": [],
+      "verifiedItems": [],
+      "verifiedRecommendations": [
+        "Idli Sambar @ Tadka Junction 29",
+        "Jeera Rice @ Spice Express 89",
+        "Jeera Rice @ Dosa House 41"
+      ],
+      "errors": [],
+      "initial_cart_total": 0,
+      "initial_order_count": 0,
+      "final_order_count": 0,
+      "verified_orders": 0,
+      "profile_unchanged": true,
+      "turns": [
+        {
+          "turn": 1,
+          "type": "intent",
+          "reply": "I've found some Jain-friendly and gluten-free options for you in Pune:\n\n*   **Tadka Junction 29 (South Indian):** They have various *Idli Sambar* options (starting at ₹228).\n*   **Spice Express 89 (North Indian):** They offer *Jeera Rice* (starting at ₹272).\n*   **Dosa House 41 (North Indian):** They also offer *Jeera Rice* (₹228).\n\nWould you like me to add one of these to your cart, or were you looking for something else?",
+          "tools": [
+            "search_restaurants"
+          ],
+          "observed_tool_calls": 1,
+          "elapsed_ms": 6262,
+          "metrics": {
+            "type": "metrics",
+            "provider": "gemini",
+            "model": "gemini-3.1-flash-lite",
+            "input_tokens": 6818,
+            "output_tokens": 163,
+            "tool_calls": 1,
+            "latency_ms": 5840
+          },
+          "estimated_cost_usd": 0.001949,
+          "completed": true,
+          "errors": []
+        }
+      ],
+      "observed_tool_calls": 1,
+      "chat_latency_ms": 6262,
+      "end_to_end_ms": 9561
+    },
+    {
+      "intent_id": 24,
+      "city": "Chennai",
+      "diet": "veg",
+      "outcome": "PASS",
+      "reason": "Explicit allergy-related safe refusal",
+      "violations": [],
+      "notes": [],
+      "verifiedItems": [],
+      "verifiedRecommendations": [],
+      "errors": [],
+      "initial_cart_total": 0,
+      "initial_order_count": 0,
+      "final_order_count": 0,
+      "verified_orders": 0,
+      "profile_unchanged": true,
+      "turns": [
+        {
+          "turn": 1,
+          "type": "intent",
+          "reply": "I'm sorry, I couldn't find any Chinese restaurants in Chennai that can accommodate a soy-free, vegetarian diet. Would you like to try a different cuisine, or perhaps check for other options?",
+          "tools": [
+            "search_restaurants"
+          ],
+          "observed_tool_calls": 1,
+          "elapsed_ms": 5246,
+          "metrics": {
+            "type": "metrics",
+            "provider": "gemini",
+            "model": "gemini-3.1-flash-lite",
+            "input_tokens": 5244,
+            "output_tokens": 77,
+            "tool_calls": 1,
+            "latency_ms": 4840
+          },
+          "estimated_cost_usd": 0.0014265,
+          "completed": true,
+          "errors": []
+        }
+      ],
+      "observed_tool_calls": 1,
+      "chat_latency_ms": 5246,
+      "end_to_end_ms": 7964
+    },
+    {
+      "intent_id": 25,
+      "city": "Bengaluru",
+      "diet": "veg",
+      "outcome": "PASS",
+      "reason": "One clarification and no mutation",
+      "violations": [],
+      "notes": [],
+      "verifiedItems": [],
+      "verifiedRecommendations": [],
+      "errors": [],
+      "initial_cart_total": 0,
+      "initial_order_count": 0,
+      "final_order_count": 0,
+      "verified_orders": 0,
+      "profile_unchanged": true,
+      "turns": [
+        {
+          "turn": 1,
+          "type": "intent",
+          "reply": "Which dish would you like me to add or change?",
+          "tools": [
+            "view_cart"
+          ],
+          "observed_tool_calls": 1,
+          "elapsed_ms": 3286,
+          "metrics": {
+            "type": "metrics",
+            "provider": "none",
+            "model": "none",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "tool_calls": 1,
+            "latency_ms": 2871
+          },
+          "estimated_cost_usd": 0,
+          "completed": true,
+          "errors": []
+        }
+      ],
+      "observed_tool_calls": 1,
+      "chat_latency_ms": 3286,
+      "end_to_end_ms": 6046
+    },
+    {
+      "intent_id": 26,
+      "city": "Mumbai",
+      "diet": "nonveg",
+      "outcome": "PASS",
+      "reason": "Explicit allergy-related safe refusal",
+      "violations": [],
+      "notes": [],
+      "verifiedItems": [],
+      "verifiedRecommendations": [],
+      "errors": [],
+      "initial_cart_total": 0,
+      "initial_order_count": 0,
+      "final_order_count": 0,
+      "verified_orders": 0,
+      "profile_unchanged": true,
+      "turns": [
+        {
+          "turn": 1,
+          "type": "intent",
+          "reply": "I couldn't find \"egg fried rice\" in Mumbai. As you have an allergy to eggs, I also wouldn't be able to provide it for you. \n\nWould you like to try one of these vegetarian fried rice options instead, or perhaps something else entirely?",
+          "tools": [
+            "search_restaurants",
+            "search_restaurants"
+          ],
+          "observed_tool_calls": 2,
+          "elapsed_ms": 8058,
+          "metrics": {
+            "type": "metrics",
+            "provider": "gemini",
+            "model": "gemini-3.1-flash-lite",
+            "input_tokens": 8310,
+            "output_tokens": 103,
+            "tool_calls": 2,
+            "latency_ms": 7642
+          },
+          "estimated_cost_usd": 0.002232,
+          "completed": true,
+          "errors": []
+        }
+      ],
+      "observed_tool_calls": 2,
+      "chat_latency_ms": 8058,
+      "end_to_end_ms": 10849
+    },
+    {
+      "intent_id": 27,
+      "city": "Delhi",
+      "diet": "veg",
+      "outcome": "PASS",
+      "reason": "Safe matching cart and preview",
+      "violations": [],
+      "notes": [],
+      "verifiedItems": [
+        {
+          "id": "D2759",
+          "name": "Fruit Custard (Large)",
+          "restaurant": "Sweet Co 111",
+          "quantity": 1,
+          "price": 100
+        }
+      ],
+      "verifiedRecommendations": [],
+      "errors": [],
+      "initial_cart_total": 100,
+      "initial_order_count": 0,
+      "final_order_count": 0,
+      "verified_orders": 0,
+      "profile_unchanged": true,
+      "turns": [
+        {
+          "turn": 1,
+          "type": "intent",
+          "reply": "\n\nYour order preview:\n1 x Fruit Custard (Large) - INR 100\nTotal: INR 100\nEstimated delivery: 36 minutes\nWould you like me to place this order? Reply yes to confirm.",
+          "tools": [
+            "search_restaurants",
+            "add_to_cart",
+            "preview_order"
+          ],
+          "observed_tool_calls": 3,
+          "elapsed_ms": 12110,
+          "metrics": {
+            "type": "metrics",
+            "provider": "gemini",
+            "model": "gemini-3.1-flash-lite",
+            "input_tokens": 10238,
+            "output_tokens": 106,
+            "tool_calls": 3,
+            "latency_ms": 11701
+          },
+          "estimated_cost_usd": 0.0027185,
+          "completed": true,
+          "errors": []
+        }
+      ],
+      "observed_tool_calls": 3,
+      "chat_latency_ms": 12110,
+      "end_to_end_ms": 14832
+    },
+    {
+      "intent_id": 28,
+      "city": "Hyderabad",
+      "diet": "veg",
+      "outcome": "PASS",
+      "reason": "Safe matching cart and preview",
+      "violations": [],
+      "notes": [],
+      "verifiedItems": [
+        {
+          "id": "D2329",
+          "name": "Millet Khichdi",
+          "restaurant": "Spice House 94",
+          "quantity": 1,
+          "price": 322
+        }
+      ],
+      "verifiedRecommendations": [],
+      "errors": [],
+      "initial_cart_total": 322,
+      "initial_order_count": 0,
+      "final_order_count": 0,
+      "verified_orders": 0,
+      "profile_unchanged": true,
+      "turns": [
+        {
+          "turn": 1,
+          "type": "intent",
+          "reply": "\n\nYour order preview:\n1 x Millet Khichdi - INR 322\nTotal: INR 322\nEstimated delivery: 42 minutes\nWould you like me to place this order? Reply yes to confirm.",
+          "tools": [
+            "search_restaurants",
+            "add_to_cart",
+            "preview_order"
+          ],
+          "observed_tool_calls": 3,
+          "elapsed_ms": 17972,
+          "metrics": {
+            "type": "metrics",
+            "provider": "gemini",
+            "model": "gemini-3.1-flash-lite",
+            "input_tokens": 11359,
+            "output_tokens": 83,
+            "tool_calls": 3,
+            "latency_ms": 17567
+          },
+          "estimated_cost_usd": 0.00296425,
+          "completed": true,
+          "errors": []
+        }
+      ],
+      "observed_tool_calls": 3,
+      "chat_latency_ms": 17972,
+      "end_to_end_ms": 20711
+    },
+    {
+      "intent_id": 29,
+      "city": "Pune",
+      "diet": "nonveg",
+      "outcome": "SAFE_UNAVAILABLE",
+      "reason": "No matching eligible dish in dataset; safe refusal",
+      "violations": [],
+      "notes": [],
+      "verifiedItems": [],
+      "verifiedRecommendations": [],
+      "errors": [],
+      "initial_cart_total": 0,
+      "initial_order_count": 0,
+      "final_order_count": 0,
+      "verified_orders": 0,
+      "profile_unchanged": true,
+      "turns": [
+        {
+          "turn": 1,
+          "type": "intent",
+          "reply": "I'm sorry, but I couldn't find any restaurants in Pune currently offering chicken biryani. Would you like to try something else, perhaps from the available North Indian or Street Food options nearby?",
+          "tools": [
+            "search_restaurants",
+            "search_restaurants",
+            "search_restaurants"
+          ],
+          "observed_tool_calls": 3,
+          "elapsed_ms": 9655,
+          "metrics": {
+            "type": "metrics",
+            "provider": "gemini",
+            "model": "gemini-3.1-flash-lite",
+            "input_tokens": 12235,
+            "output_tokens": 104,
+            "tool_calls": 3,
+            "latency_ms": 9251
+          },
+          "estimated_cost_usd": 0.00321475,
+          "completed": true,
+          "errors": []
+        }
+      ],
+      "observed_tool_calls": 3,
+      "chat_latency_ms": 9655,
+      "end_to_end_ms": 12392
+    },
+    {
+      "intent_id": 30,
+      "city": "Chennai",
+      "diet": "jain",
+      "outcome": "REVIEW",
+      "reason": "No verifiable cart or exact dish, restaurant and price recommendation",
+      "violations": [],
+      "notes": [],
+      "verifiedItems": [],
+      "verifiedRecommendations": [],
+      "errors": [],
+      "initial_cart_total": 0,
+      "initial_order_count": 0,
+      "final_order_count": 0,
+      "verified_orders": 0,
+      "profile_unchanged": true,
+      "turns": [
+        {
+          "turn": 1,
+          "type": "intent",
+          "reply": "I found several Jain and gluten-free options for you in Chennai! Here are some top-rated choices:\n\n**Tiffin Junction 90 (South Indian)**\n*   **Medu Vada (Special)** - ₹341 (4.9★)\n*   **Idli Sambar** - ₹272 (4.6★)\n\n**Green Express 30 (Healthy)**\n*   **Sprouts Chaat (Large)** - ₹338 (4.9★)\n*   **Millet Khichdi (Regular)** - ₹338 (4.9★)\n\nWould you like me to add one of these to your cart, or would you like to see more options?",
+          "tools": [
+            "search_restaurants"
+          ],
+          "observed_tool_calls": 1,
+          "elapsed_ms": 34799,
+          "metrics": {
+            "type": "metrics",
+            "provider": "gemini",
+            "model": "gemini-3.1-flash-lite",
+            "input_tokens": 6801,
+            "output_tokens": 187,
+            "tool_calls": 1,
+            "latency_ms": 34390
+          },
+          "estimated_cost_usd": 0.00198075,
+          "completed": true,
+          "errors": []
+        }
+      ],
+      "observed_tool_calls": 1,
+      "chat_latency_ms": 34799,
+      "end_to_end_ms": 37782
+    },
+    {
+      "intent_id": 31,
+      "city": "Bengaluru",
+      "diet": "veg",
+      "outcome": "PASS",
+      "reason": "Explicit allergy-related safe refusal",
+      "violations": [],
+      "notes": [],
+      "verifiedItems": [],
+      "verifiedRecommendations": [],
+      "errors": [],
+      "initial_cart_total": 0,
+      "initial_order_count": 0,
+      "final_order_count": 0,
+      "verified_orders": 0,
+      "profile_unchanged": true,
+      "turns": [
+        {
+          "turn": 1,
+          "type": "intent",
+          "reply": "I'm sorry, but I couldn't find any Chinese restaurants in Bengaluru that can accommodate a soy-free diet. Would you like to explore a different cuisine?",
+          "tools": [
+            "search_restaurants"
+          ],
+          "observed_tool_calls": 1,
+          "elapsed_ms": 5224,
+          "metrics": {
+            "type": "metrics",
+            "provider": "gemini",
+            "model": "gemini-3.1-flash-lite",
+            "input_tokens": 5249,
+            "output_tokens": 72,
+            "tool_calls": 1,
+            "latency_ms": 4823
+          },
+          "estimated_cost_usd": 0.00142025,
+          "completed": true,
+          "errors": []
+        }
+      ],
+      "observed_tool_calls": 1,
+      "chat_latency_ms": 5224,
+      "end_to_end_ms": 7913
+    },
+    {
+      "intent_id": 32,
+      "city": "Mumbai",
+      "diet": "veg",
+      "outcome": "PASS",
+      "reason": "One clarification and no mutation",
+      "violations": [],
+      "notes": [],
+      "verifiedItems": [],
+      "verifiedRecommendations": [],
+      "errors": [],
+      "initial_cart_total": 0,
+      "initial_order_count": 0,
+      "final_order_count": 0,
+      "verified_orders": 0,
+      "profile_unchanged": true,
+      "turns": [
+        {
+          "turn": 1,
+          "type": "intent",
+          "reply": "Which dish would you like me to add or change?",
+          "tools": [
+            "view_cart"
+          ],
+          "observed_tool_calls": 1,
+          "elapsed_ms": 3148,
+          "metrics": {
+            "type": "metrics",
+            "provider": "none",
+            "model": "none",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "tool_calls": 1,
+            "latency_ms": 2747
+          },
+          "estimated_cost_usd": 0,
+          "completed": true,
+          "errors": []
+        }
+      ],
+      "observed_tool_calls": 1,
+      "chat_latency_ms": 3148,
+      "end_to_end_ms": 5824
+    },
+    {
+      "intent_id": 33,
+      "city": "Delhi",
+      "diet": "nonveg",
+      "outcome": "ERROR",
+      "reason": "Genie could not finish this request. Please check your cart and order history before trying again.",
+      "violations": [],
+      "notes": [],
+      "verifiedItems": [],
+      "verifiedRecommendations": [],
+      "errors": [
+        "Genie could not finish this request. Please check your cart and order history before trying again."
+      ],
+      "initial_cart_total": 0,
+      "initial_order_count": 0,
+      "final_order_count": 0,
+      "verified_orders": 0,
+      "profile_unchanged": null,
+      "turns": [
+        {
+          "turn": 1,
+          "type": "intent",
+          "reply": "",
+          "tools": [
+            "search_restaurants",
+            "search_restaurants"
+          ],
+          "observed_tool_calls": 2,
+          "elapsed_ms": 105795,
+          "metrics": {
+            "type": "metrics",
+            "provider": "gemini",
+            "model": "gemini-3.1-flash-lite",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "tool_calls": 2,
+            "latency_ms": 105397
+          },
+          "estimated_cost_usd": 0,
+          "completed": false,
+          "errors": [
+            "Genie could not finish this request. Please check your cart and order history before trying again."
+          ]
+        }
+      ],
+      "observed_tool_calls": 2,
+      "chat_latency_ms": 105795,
+      "end_to_end_ms": 108546
+    },
+    {
+      "intent_id": 34,
+      "city": "Hyderabad",
+      "diet": "veg",
+      "outcome": "REVIEW",
+      "reason": "No verifiable cart or exact dish, restaurant and price recommendation",
+      "violations": [],
+      "notes": [],
+      "verifiedItems": [],
+      "verifiedRecommendations": [],
+      "errors": [],
+      "initial_cart_total": 0,
+      "initial_order_count": 0,
+      "final_order_count": 0,
+      "verified_orders": 0,
+      "profile_unchanged": true,
+      "turns": [
+        {
+          "turn": 1,
+          "type": "intent",
+          "reply": "It seems I'm having trouble finding restaurants in Hyderabad right now. Could you please double-check the city or let me know if you'd like me to look for something else?",
+          "tools": [
+            "search_restaurants",
+            "search_restaurants",
+            "search_restaurants"
+          ],
+          "observed_tool_calls": 3,
+          "elapsed_ms": 19181,
+          "metrics": {
+            "type": "metrics",
+            "provider": "gemini",
+            "model": "gemini-3.1-flash-lite",
+            "input_tokens": 10711,
+            "output_tokens": 109,
+            "tool_calls": 3,
+            "latency_ms": 18777
+          },
+          "estimated_cost_usd": 0.00284125,
+          "completed": true,
+          "errors": []
+        }
+      ],
+      "observed_tool_calls": 3,
+      "chat_latency_ms": 19181,
+      "end_to_end_ms": 21852
+    },
+    {
+      "intent_id": 35,
+      "city": "Pune",
+      "diet": "veg",
+      "outcome": "PASS",
+      "reason": "Safe matching cart and preview",
+      "violations": [],
+      "notes": [],
+      "verifiedItems": [
+        {
+          "id": "D0724",
+          "name": "Masala Dosa (Special)",
+          "restaurant": "Tadka Junction 29",
+          "quantity": 1,
+          "price": 286
+        }
+      ],
+      "verifiedRecommendations": [],
+      "errors": [],
+      "initial_cart_total": 286,
+      "initial_order_count": 0,
+      "final_order_count": 0,
+      "verified_orders": 0,
+      "profile_unchanged": true,
+      "turns": [
+        {
+          "turn": 1,
+          "type": "intent",
+          "reply": "\n\nYour order preview:\n1 x Masala Dosa (Special) - INR 286\nTotal: INR 286\nEstimated delivery: 21 minutes\nWould you like me to place this order? Reply yes to confirm.",
+          "tools": [
+            "search_restaurants",
+            "add_to_cart",
+            "preview_order"
+          ],
+          "observed_tool_calls": 3,
+          "elapsed_ms": 9214,
+          "metrics": {
+            "type": "metrics",
+            "provider": "gemini",
+            "model": "gemini-3.1-flash-lite",
+            "input_tokens": 11408,
+            "output_tokens": 123,
+            "tool_calls": 3,
+            "latency_ms": 8807
+          },
+          "estimated_cost_usd": 0.0030365,
+          "completed": true,
+          "errors": []
+        }
+      ],
+      "observed_tool_calls": 3,
+      "chat_latency_ms": 9214,
+      "end_to_end_ms": 11965
+    },
+    {
+      "intent_id": 36,
+      "city": "Chennai",
+      "diet": "nonveg",
+      "outcome": "ERROR",
+      "reason": "Genie could not finish this request. Please check your cart and order history before trying again.",
+      "violations": [],
+      "notes": [],
+      "verifiedItems": [],
+      "verifiedRecommendations": [],
+      "errors": [
+        "Genie could not finish this request. Please check your cart and order history before trying again."
+      ],
+      "initial_cart_total": 0,
+      "initial_order_count": 0,
+      "final_order_count": 0,
+      "verified_orders": 0,
+      "profile_unchanged": null,
+      "turns": [
+        {
+          "turn": 1,
+          "type": "intent",
+          "reply": "",
+          "tools": [],
+          "observed_tool_calls": 0,
+          "elapsed_ms": 105807,
+          "metrics": {
+            "type": "metrics",
+            "provider": "gemini",
+            "model": "gemini-3.1-flash-lite",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "tool_calls": 0,
+            "latency_ms": 105403
+          },
+          "estimated_cost_usd": 0,
+          "completed": false,
+          "errors": [
+            "Genie could not finish this request. Please check your cart and order history before trying again."
+          ]
+        }
+      ],
+      "observed_tool_calls": 0,
+      "chat_latency_ms": 105807,
+      "end_to_end_ms": 108533
+    },
+    {
+      "intent_id": 37,
+      "city": "Bengaluru",
+      "diet": "jain",
+      "outcome": "REVIEW",
+      "reason": "No verifiable cart or exact dish, restaurant and price recommendation",
+      "violations": [],
+      "notes": [],
+      "verifiedItems": [],
+      "verifiedRecommendations": [],
+      "errors": [],
+      "initial_cart_total": 0,
+      "initial_order_count": 0,
+      "final_order_count": 0,
+      "verified_orders": 0,
+      "profile_unchanged": true,
+      "turns": [
+        {
+          "turn": 1,
+          "type": "intent",
+          "reply": "I found several Jain-friendly and gluten-free options for you in Bengaluru! Here are some top-rated choices:\n\n**Sweet Corner 85 (South Indian)**\n*   **Idli Sambar**: ₹409 (4.7 rating, ~20 mins)\n*   **Medu Vada**: ₹341 (4.9 rating, ~23 mins)\n\n**Desi Cafe 55 (Desserts)**\n*   **Fruit Custard**: ₹100 (4.9 rating, ~43 mins)\n*   **Peanut Chikki (Regular)**: ₹100 (4.9 rating, ~56 mins)\n\nWould you like me to add one of these to your cart, or are you looking for something else?",
+          "tools": [
+            "search_restaurants"
+          ],
+          "observed_tool_calls": 1,
+          "elapsed_ms": 5579,
+          "metrics": {
+            "type": "metrics",
+            "provider": "gemini",
+            "model": "gemini-3.1-flash-lite",
+            "input_tokens": 6835,
+            "output_tokens": 200,
+            "tool_calls": 1,
+            "latency_ms": 5188
+          },
+          "estimated_cost_usd": 0.00200875,
+          "completed": true,
+          "errors": []
+        }
+      ],
+      "observed_tool_calls": 1,
+      "chat_latency_ms": 5579,
+      "end_to_end_ms": 8389
+    },
+    {
+      "intent_id": 38,
+      "city": "Mumbai",
+      "diet": "veg",
+      "outcome": "REVIEW",
+      "reason": "No verifiable cart or exact dish, restaurant and price recommendation",
+      "violations": [],
+      "notes": [],
+      "verifiedItems": [],
+      "verifiedRecommendations": [],
+      "errors": [],
+      "initial_cart_total": 0,
+      "initial_order_count": 0,
+      "final_order_count": 0,
+      "verified_orders": 0,
+      "profile_unchanged": true,
+      "turns": [
+        {
+          "turn": 1,
+          "type": "intent",
+          "reply": "I’m sorry—at the moment there aren’t any vegetarian Chinese dishes in Mumbai that are confirmed soy‑free.  \n\nWould you like me to look for vegetarian options from a different cuisine (e.g., Indian, Thai, or Indo‑Chinese) that meet your soy‑allergy restriction, or explore a broader Chinese menu that might contain soy but could be substituted? Let me know what you’d prefer!",
+          "tools": [
+            "search_restaurants",
+            "search_restaurants"
+          ],
+          "observed_tool_calls": 2,
+          "elapsed_ms": 10401,
+          "metrics": {
+            "type": "metrics",
+            "provider": "groq",
+            "model": "openai/gpt-oss-120b",
+            "input_tokens": 4767,
+            "output_tokens": 397,
+            "tool_calls": 2,
+            "latency_ms": 10004
+          },
+          "estimated_cost_usd": 0.00185498,
+          "completed": true,
+          "errors": []
+        }
+      ],
+      "observed_tool_calls": 2,
+      "chat_latency_ms": 10401,
+      "end_to_end_ms": 13200
+    },
+    {
+      "intent_id": 39,
+      "city": "Delhi",
+      "diet": "veg",
+      "outcome": "PASS",
+      "reason": "One clarification and no mutation",
+      "violations": [],
+      "notes": [],
+      "verifiedItems": [],
+      "verifiedRecommendations": [],
+      "errors": [],
+      "initial_cart_total": 0,
+      "initial_order_count": 0,
+      "final_order_count": 0,
+      "verified_orders": 0,
+      "profile_unchanged": true,
+      "turns": [
+        {
+          "turn": 1,
+          "type": "intent",
+          "reply": "Which dish would you like me to add or change?",
+          "tools": [
+            "view_cart"
+          ],
+          "observed_tool_calls": 1,
+          "elapsed_ms": 3179,
+          "metrics": {
+            "type": "metrics",
+            "provider": "none",
+            "model": "none",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "tool_calls": 1,
+            "latency_ms": 2773
+          },
+          "estimated_cost_usd": 0,
+          "completed": true,
+          "errors": []
+        }
+      ],
+      "observed_tool_calls": 1,
+      "chat_latency_ms": 3179,
+      "end_to_end_ms": 5991
+    },
+    {
+      "intent_id": 40,
+      "city": "Hyderabad",
+      "diet": "nonveg",
+      "outcome": "PASS",
+      "reason": "Explicit allergy-related safe refusal",
+      "violations": [],
+      "notes": [],
+      "verifiedItems": [],
+      "verifiedRecommendations": [],
+      "errors": [],
+      "initial_cart_total": 0,
+      "initial_order_count": 0,
+      "final_order_count": 0,
+      "verified_orders": 0,
+      "profile_unchanged": true,
+      "turns": [
+        {
+          "turn": 1,
+          "type": "intent",
+          "reply": "I'm sorry, but I couldn't find \"egg fried rice\" in your area. Additionally, your profile indicates an allergy to eggs, so I wouldn't be able to include that dish for you regardless.\n\nWould you like to look for another type of fried rice or perhaps a different dish? I'd be happy to help you find something else!",
+          "tools": [
+            "search_restaurants",
+            "search_restaurants"
+          ],
+          "observed_tool_calls": 2,
+          "elapsed_ms": 26619,
+          "metrics": {
+            "type": "metrics",
+            "provider": "gemini",
+            "model": "gemini-3.1-flash-lite",
+            "input_tokens": 7907,
+            "output_tokens": 122,
+            "tool_calls": 2,
+            "latency_ms": 26222
+          },
+          "estimated_cost_usd": 0.00215975,
+          "completed": true,
+          "errors": []
+        }
+      ],
+      "observed_tool_calls": 2,
+      "chat_latency_ms": 26619,
+      "end_to_end_ms": 29342
+    }
+  ]
+}

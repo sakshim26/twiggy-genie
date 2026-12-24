@@ -22,6 +22,12 @@ const nameAllergens: Array<[RegExp, string]> = [
   [/\b(wheat|naan|roti|paratha|bread|pizza|chapati|burger|sandwich)\b/i, "gluten"],
 ];
 
+export function nameIndicatedAllergens(name: string): string[] {
+  return nameAllergens
+    .filter(([pattern]) => pattern.test(name))
+    .map(([, allergen]) => allergen);
+}
+
 export function effectiveAllergens(dish: CatalogueDish): string[] {
   const allergens = new Set(normalizeAllergens(dish.allergens));
 
@@ -158,3 +164,4 @@ export function policyIssues(
 
   return issues;
 }
+

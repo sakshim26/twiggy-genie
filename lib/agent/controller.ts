@@ -1,4 +1,10 @@
-﻿import { streamText } from "ai";
+﻿import {
+  parseDelegatedRestaurant,
+  processRestaurantOrder,
+} from "./restaurant-order";
+
+import { getDirectAllergyRefusal } from "./direct-allergy";
+import { streamText } from "ai";
 
 import type { UserProfile } from "@/lib/auth/session";
 import { ApiError } from "@/lib/utils/http";
@@ -120,6 +126,11 @@ export async function runGenieTurn({
 
     let pending: PendingApproval | null = null;
     let lastOrderId = turn.lastOrderId;
+
+    const allergyRefusal = getDirectAllergyRefusal(
+      message,
+      user.allergens
+    );
     const orderAction = parseOrderAction(message);
 
     if (isApproval(message)) {
@@ -147,6 +158,24 @@ export async function runGenieTurn({
 
         speak(result.text);
       }
+    } else if (allergyRefusal !== null) {
+      speak(allergyRefusal);
+    } else if (parseDelegatedRestaurant(message) !== null) {
+      executor = await createMcpExecutor(
+        baseUrl,
+        token,
+        emit
+      );
+
+      const result = await processRestaurantOrder(
+        parseDelegatedRestaurant(message)!,
+        user.city,
+        executor,
+        emit
+      );
+
+      pending = result.pending;
+      speak(result.text);
     } else if (
       isDecline(message) &&
       turn.pending
@@ -254,6 +283,23 @@ export async function runGenieTurn({
         });
 
         try {
+          const hasFallback =
+            providers.length > 1 &&
+            provider === providers[0];
+
+          const providerTimeoutMs =
+            hasFallback ? 35000 : 45000;
+
+          const providerDeadline =
+            AbortSignal.timeout(providerTimeoutMs);
+
+          const providerSignal = signal
+            ? AbortSignal.any([
+                signal,
+                providerDeadline,
+              ])
+            : providerDeadline;
+
           const result = streamText({
             model: provider.model,
 
@@ -273,7 +319,7 @@ export async function runGenieTurn({
 
             maxOutputTokens: 1024,
             maxRetries: 0,
-            abortSignal: signal,
+            abortSignal: providerSignal,
           });
 
           for await (const part of result.fullStream) {
@@ -480,6 +526,9 @@ export async function runGenieTurn({
     });
   }
 }
+
+
+
 
 
 

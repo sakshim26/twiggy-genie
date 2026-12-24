@@ -170,7 +170,13 @@ export function isDelegatedOrder(
     return false;
   }
 
+  const broadMealRequest =
+    /^(?:please\s+)?(?:order(?:\s+me)?|get\s+me|give\s+me|pick(?:\s+me)?|choose(?:\s+me)?)\s+(?:(?:a|an|some)\s+)?(?:(?:light|healthy|quick|simple|filling|jain|vegetarian|veg|eggetarian|non[- ]?veg|spicy|mild|affordable)\s+)*(?:meal|lunch|dinner|breakfast|snack|food)(?:\s+please)?[.!]?$/i.test(
+      text.trim()
+    );
+
   const delegatesChoice =
+    broadMealRequest ||
     /\border(?:\s+me)?\s+(?:something|anything)\b/.test(
       text
     );
@@ -181,3 +187,4 @@ export function isDelegatedOrder(
 
   return delegatesChoice && meaningfulConstraints;
 }
+

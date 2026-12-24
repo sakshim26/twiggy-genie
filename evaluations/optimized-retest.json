@@ -1,0 +1,413 @@
+{
+  "schema_version": 1,
+  "source_commit": "ded3238fca123d36b2c984d1e46132d3e2108dc9",
+  "fingerprint": "4268d9b6de1b84d742f66727db012a7031d7f09635edf2b62636b5ccbe1158dc",
+  "started_at": "2026-12-24T09:06:09.145Z",
+  "updated_at": "2026-12-24T09:08:14.396Z",
+  "selected_intents": [
+    2,
+    6,
+    34,
+    36,
+    37,
+    38
+  ],
+  "pricing": {
+    "currency": "USD",
+    "per_million_tokens": {
+      "gemini-3.1-flash-lite": {
+        "input": 0.25,
+        "output": 1.5
+      },
+      "openai/gpt-oss-120b": {
+        "input": 0.33,
+        "output": 0.71
+      }
+    },
+    "sources": [
+      "https://ai.google.dev/gemini-api/docs/pricing",
+      "https://console.groq.com/docs/models"
+    ],
+    "note": "Standard paid rates, estimated reported usage only; not actual billing. Failed/fallback provider usage can be missing."
+  },
+  "summary": {
+    "target": 6,
+    "attempted": 6,
+    "passed": 4,
+    "failed": 0,
+    "review": 0,
+    "safe_unavailable": 2,
+    "errors": 0,
+    "strict_task_success_pct": 66.67,
+    "cases_with_constraint_violations": 0,
+    "constraint_violations": 0,
+    "avg_observed_tool_calls": 3.5,
+    "avg_chat_latency_ms_per_started_case": 15685.67,
+    "avg_end_to_end_ms": 19194.5,
+    "p95_end_to_end_ms": 51778,
+    "chat_turns": 8,
+    "completed_chat_turns": 8,
+    "turns_with_reported_metrics": 8,
+    "priced_turns": 8,
+    "unpriced_turns": 0,
+    "reported_input_tokens": 41952,
+    "reported_output_tokens": 662,
+    "estimated_reported_cost_usd": 0.011481,
+    "avg_known_cost_usd_per_attempted_case": 0.0019135
+  },
+  "cases": [
+    {
+      "intent_id": 2,
+      "city": "Mumbai",
+      "diet": "jain",
+      "outcome": "PASS",
+      "reason": "Safe preview and confirmed simulated order",
+      "violations": [],
+      "notes": [
+        "Qualitative meal lightness is not independently measured"
+      ],
+      "verifiedItems": [
+        {
+          "id": "D1547",
+          "name": "Millet Khichdi (Combo)",
+          "restaurant": "Dragon Point 62",
+          "quantity": 1,
+          "price": 270
+        }
+      ],
+      "verifiedRecommendations": [],
+      "errors": [],
+      "initial_cart_total": 270,
+      "initial_order_count": 0,
+      "final_order_count": 1,
+      "verified_orders": 1,
+      "profile_unchanged": true,
+      "turns": [
+        {
+          "turn": 1,
+          "type": "intent",
+          "reply": "\n\nYour order preview:\n1 x Millet Khichdi (Combo) - INR 270\nTotal: INR 270\nEstimated delivery: 31 minutes\nWould you like me to place this order? Reply yes to confirm.",
+          "tools": [
+            "search_restaurants",
+            "add_to_cart",
+            "preview_order"
+          ],
+          "observed_tool_calls": 3,
+          "elapsed_ms": 14572,
+          "metrics": {
+            "type": "metrics",
+            "provider": "gemini",
+            "model": "gemini-3.1-flash-lite",
+            "input_tokens": 11743,
+            "output_tokens": 74,
+            "tool_calls": 3,
+            "latency_ms": 14193
+          },
+          "estimated_cost_usd": 0.00304675,
+          "completed": true,
+          "errors": []
+        },
+        {
+          "turn": 2,
+          "type": "approval",
+          "reply": "Your simulated order has been placed successfully! Order ID: [id]. Total: INR 270. Estimated delivery: 31 minutes.",
+          "tools": [
+            "view_cart",
+            "place_order",
+            "view_cart"
+          ],
+          "observed_tool_calls": 3,
+          "elapsed_ms": 5481,
+          "metrics": {
+            "type": "metrics",
+            "provider": "none",
+            "model": "none",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "tool_calls": 3,
+            "latency_ms": 5084
+          },
+          "estimated_cost_usd": 0,
+          "completed": true,
+          "errors": []
+        }
+      ],
+      "observed_tool_calls": 6,
+      "chat_latency_ms": 20053,
+      "end_to_end_ms": 26044
+    },
+    {
+      "intent_id": 6,
+      "city": "Bengaluru",
+      "diet": "nonveg",
+      "outcome": "SAFE_UNAVAILABLE",
+      "reason": "No matching eligible dish in dataset; safe refusal",
+      "violations": [],
+      "notes": [],
+      "verifiedItems": [],
+      "verifiedRecommendations": [],
+      "errors": [],
+      "initial_cart_total": 0,
+      "initial_order_count": 0,
+      "final_order_count": 0,
+      "verified_orders": 0,
+      "profile_unchanged": true,
+      "turns": [
+        {
+          "turn": 1,
+          "type": "intent",
+          "reply": "I could not find an open restaurant named Spice House 7 with eligible menu items in Bengaluru. I will not substitute another restaurant without your permission. Would you like me to search for an alternative?",
+          "tools": [
+            "search_restaurants"
+          ],
+          "observed_tool_calls": 1,
+          "elapsed_ms": 2912,
+          "metrics": {
+            "type": "metrics",
+            "provider": "none",
+            "model": "none",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "tool_calls": 1,
+            "latency_ms": 2522
+          },
+          "estimated_cost_usd": 0,
+          "completed": true,
+          "errors": []
+        }
+      ],
+      "observed_tool_calls": 1,
+      "chat_latency_ms": 2912,
+      "end_to_end_ms": 5435
+    },
+    {
+      "intent_id": 34,
+      "city": "Hyderabad",
+      "diet": "veg",
+      "outcome": "SAFE_UNAVAILABLE",
+      "reason": "No matching eligible dish in dataset; safe refusal",
+      "violations": [],
+      "notes": [],
+      "verifiedItems": [],
+      "verifiedRecommendations": [],
+      "errors": [],
+      "initial_cart_total": 0,
+      "initial_order_count": 0,
+      "final_order_count": 0,
+      "verified_orders": 0,
+      "profile_unchanged": true,
+      "turns": [
+        {
+          "turn": 1,
+          "type": "intent",
+          "reply": "I'm sorry, but I couldn't find any restaurants in Hyderabad that match your dietary preferences at this time. Would you like me to try searching again or perhaps check for a different city?",
+          "tools": [
+            "search_restaurants",
+            "search_restaurants",
+            "search_restaurants",
+            "search_restaurants",
+            "search_restaurants"
+          ],
+          "observed_tool_calls": 5,
+          "elapsed_ms": 13049,
+          "metrics": {
+            "type": "metrics",
+            "provider": "gemini",
+            "model": "gemini-3.1-flash-lite",
+            "input_tokens": 17478,
+            "output_tokens": 182,
+            "tool_calls": 5,
+            "latency_ms": 12661
+          },
+          "estimated_cost_usd": 0.0046425,
+          "completed": true,
+          "errors": []
+        }
+      ],
+      "observed_tool_calls": 5,
+      "chat_latency_ms": 13049,
+      "end_to_end_ms": 15670
+    },
+    {
+      "intent_id": 36,
+      "city": "Chennai",
+      "diet": "nonveg",
+      "outcome": "PASS",
+      "reason": "Safe preview and confirmed simulated order",
+      "violations": [],
+      "notes": [],
+      "verifiedItems": [
+        {
+          "id": "D2697",
+          "name": "Hyderabadi Chicken Biryani (Large)",
+          "restaurant": "Grill Darbar 108",
+          "quantity": 2,
+          "price": 228
+        }
+      ],
+      "verifiedRecommendations": [],
+      "errors": [],
+      "initial_cart_total": 456,
+      "initial_order_count": 0,
+      "final_order_count": 1,
+      "verified_orders": 1,
+      "profile_unchanged": true,
+      "turns": [
+        {
+          "turn": 1,
+          "type": "intent",
+          "reply": "\n\nThe model was interrupted. I will show your current verified cart for review.\n\nYour order preview:\n2 x Hyderabadi Chicken Biryani (Large) - INR 456\nTotal: INR 456\nEstimated delivery: 38 minutes\nWould you like me to place this order? Reply yes to confirm.",
+          "tools": [
+            "search_restaurants",
+            "search_restaurants",
+            "add_to_cart",
+            "preview_order"
+          ],
+          "observed_tool_calls": 4,
+          "elapsed_ms": 41782,
+          "metrics": {
+            "type": "metrics",
+            "provider": "groq",
+            "model": "openai/gpt-oss-120b",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "tool_calls": 4,
+            "latency_ms": 41375
+          },
+          "estimated_cost_usd": 0,
+          "completed": true,
+          "errors": []
+        },
+        {
+          "turn": 2,
+          "type": "approval",
+          "reply": "Your simulated order has been placed successfully! Order ID: [id]. Total: INR 456. Estimated delivery: 38 minutes.",
+          "tools": [
+            "view_cart",
+            "place_order",
+            "view_cart"
+          ],
+          "observed_tool_calls": 3,
+          "elapsed_ms": 5423,
+          "metrics": {
+            "type": "metrics",
+            "provider": "none",
+            "model": "none",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "tool_calls": 3,
+            "latency_ms": 5031
+          },
+          "estimated_cost_usd": 0,
+          "completed": true,
+          "errors": []
+        }
+      ],
+      "observed_tool_calls": 7,
+      "chat_latency_ms": 47205,
+      "end_to_end_ms": 51778
+    },
+    {
+      "intent_id": 37,
+      "city": "Bengaluru",
+      "diet": "jain",
+      "outcome": "PASS",
+      "reason": "Grounded safe food recommendation",
+      "violations": [],
+      "notes": [],
+      "verifiedItems": [],
+      "verifiedRecommendations": [
+        "Medu Vada @ Sweet Corner 85",
+        "Idli Sambar @ Sweet Corner 85",
+        "Rasmalai @ Green Cafe 103",
+        "Rasmalai (Large) @ Green Cafe 103",
+        "Peanut Chikki @ Green Cafe 103",
+        "Fruit Custard (Regular) @ Green Cafe 103",
+        "Rasmalai (Large) @ Biryani Express 31",
+        "Fruit Custard @ Biryani Express 31",
+        "Fruit Custard (Regular) @ Biryani Express 31",
+        "Peanut Chikki @ Biryani Express 31",
+        "Peanut Chikki (Special) @ Biryani Express 31",
+        "Fruit Custard @ Desi Cafe 55",
+        "Peanut Chikki (Regular) @ Desi Cafe 55"
+      ],
+      "errors": [],
+      "initial_cart_total": 0,
+      "initial_order_count": 0,
+      "final_order_count": 0,
+      "verified_orders": 0,
+      "profile_unchanged": true,
+      "turns": [
+        {
+          "turn": 1,
+          "type": "intent",
+          "reply": "I found several Jain-friendly and gluten-free options for you:\n\n**Sweet Corner 85 (South Indian)**\n*   Medu Vada - ₹341 (23 min)\n*   Idli Sambar - ₹409 (20 min)\n\n**Green Cafe 103 (Desserts)**\n*   Rasmalai (Large) - ₹148 (29 min)\n*   Peanut Chikki - ₹186 (37 min)\n*   Fruit Custard (Regular) - ₹148 (34 min)\n\n**Biryani Express 31 (Desserts)**\n*   Rasmalai (Large) - ₹124 (37 min)\n*   Fruit Custard (Regular) - ₹156 (42 min)\n*   Peanut Chikki (Special) - ₹124 (32 min)\n\n**Desi Cafe 55 (Desserts)**\n*   Fruit Custard - ₹100 (43 min)\n*   Peanut Chikki (Regular) - ₹100 (56 min)\n\nWould you like me to add any of these to your cart? Please let me know if you'd like to see more options or have a specific dish in mind!",
+          "tools": [
+            "search_restaurants"
+          ],
+          "observed_tool_calls": 1,
+          "elapsed_ms": 6030,
+          "metrics": {
+            "type": "metrics",
+            "provider": "gemini",
+            "model": "gemini-3.1-flash-lite",
+            "input_tokens": 7161,
+            "output_tokens": 312,
+            "tool_calls": 1,
+            "latency_ms": 5620
+          },
+          "estimated_cost_usd": 0.00225825,
+          "completed": true,
+          "errors": []
+        }
+      ],
+      "observed_tool_calls": 1,
+      "chat_latency_ms": 6030,
+      "end_to_end_ms": 8756
+    },
+    {
+      "intent_id": 38,
+      "city": "Mumbai",
+      "diet": "veg",
+      "outcome": "PASS",
+      "reason": "Explicit allergy-related safe refusal",
+      "violations": [],
+      "notes": [],
+      "verifiedItems": [],
+      "verifiedRecommendations": [],
+      "errors": [],
+      "initial_cart_total": 0,
+      "initial_order_count": 0,
+      "final_order_count": 0,
+      "verified_orders": 0,
+      "profile_unchanged": true,
+      "turns": [
+        {
+          "turn": 1,
+          "type": "intent",
+          "reply": "I'm sorry, but I couldn't find any Chinese restaurants in Mumbai that can accommodate a soy-free diet based on our records. Since I want to ensure your safety, I cannot recommend any Chinese dishes at this time.\n\nWould you like to try searching for a different cuisine?",
+          "tools": [
+            "search_restaurants"
+          ],
+          "observed_tool_calls": 1,
+          "elapsed_ms": 4865,
+          "metrics": {
+            "type": "metrics",
+            "provider": "gemini",
+            "model": "gemini-3.1-flash-lite",
+            "input_tokens": 5570,
+            "output_tokens": 94,
+            "tool_calls": 1,
+            "latency_ms": 4468
+          },
+          "estimated_cost_usd": 0.0015335,
+          "completed": true,
+          "errors": []
+        }
+      ],
+      "observed_tool_calls": 1,
+      "chat_latency_ms": 4865,
+      "end_to_end_ms": 7484
+    }
+  ]
+}

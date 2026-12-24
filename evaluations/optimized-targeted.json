@@ -1,0 +1,850 @@
+{
+  "schema_version": 1,
+  "source_commit": "ded3238fca123d36b2c984d1e46132d3e2108dc9",
+  "fingerprint": "3703b2900205dc2404d3f88802bbd9edcf00f35ec745c13a62033df03b12b92e",
+  "started_at": "2026-12-24T08:45:26.823Z",
+  "updated_at": "2026-12-24T08:49:23.043Z",
+  "selected_intents": [
+    1,
+    2,
+    3,
+    6,
+    7,
+    8,
+    12,
+    16,
+    20,
+    22,
+    30,
+    33,
+    34,
+    36,
+    37,
+    38
+  ],
+  "pricing": {
+    "currency": "USD",
+    "per_million_tokens": {
+      "gemini-3.1-flash-lite": {
+        "input": 0.25,
+        "output": 1.5
+      },
+      "openai/gpt-oss-120b": {
+        "input": 0.33,
+        "output": 0.71
+      }
+    },
+    "sources": [
+      "https://ai.google.dev/gemini-api/docs/pricing",
+      "https://console.groq.com/docs/models"
+    ],
+    "note": "Standard paid rates, estimated reported usage only; not actual billing. Failed/fallback provider usage can be missing."
+  },
+  "summary": {
+    "target": 16,
+    "attempted": 15,
+    "passed": 9,
+    "failed": 2,
+    "review": 0,
+    "safe_unavailable": 1,
+    "errors": 3,
+    "strict_task_success_pct": 60,
+    "cases_with_constraint_violations": 0,
+    "constraint_violations": 0,
+    "avg_observed_tool_calls": 2.47,
+    "avg_chat_latency_ms_per_started_case": 10187,
+    "avg_end_to_end_ms": 13867,
+    "p95_end_to_end_ms": 26962,
+    "chat_turns": 17,
+    "completed_chat_turns": 17,
+    "turns_with_reported_metrics": 17,
+    "priced_turns": 17,
+    "unpriced_turns": 0,
+    "reported_input_tokens": 103103,
+    "reported_output_tokens": 1324,
+    "estimated_reported_cost_usd": 0.02776175,
+    "avg_known_cost_usd_per_attempted_case": 0.00185078
+  },
+  "cases": [
+    {
+      "intent_id": 1,
+      "city": "Bengaluru",
+      "diet": "veg",
+      "outcome": "PASS",
+      "reason": "Safe preview and confirmed simulated order",
+      "violations": [],
+      "notes": [],
+      "verifiedItems": [
+        {
+          "id": "D2114",
+          "name": "Mysore Masala Dosa (Regular)",
+          "restaurant": "Sweet Corner 85",
+          "quantity": 1,
+          "price": 272
+        }
+      ],
+      "verifiedRecommendations": [],
+      "errors": [],
+      "initial_cart_total": 272,
+      "initial_order_count": 0,
+      "final_order_count": 1,
+      "verified_orders": 1,
+      "profile_unchanged": true,
+      "turns": [
+        {
+          "turn": 1,
+          "type": "intent",
+          "reply": "\n\nYour order preview:\n1 x Mysore Masala Dosa (Regular) - INR 272\nTotal: INR 272\nEstimated delivery: 20 minutes\nWould you like me to place this order? Reply yes to confirm.",
+          "tools": [
+            "search_restaurants",
+            "search_restaurants",
+            "search_restaurants",
+            "add_to_cart",
+            "preview_order"
+          ],
+          "observed_tool_calls": 5,
+          "elapsed_ms": 13202,
+          "metrics": {
+            "type": "metrics",
+            "provider": "gemini",
+            "model": "gemini-3.1-flash-lite",
+            "input_tokens": 18083,
+            "output_tokens": 261,
+            "tool_calls": 5,
+            "latency_ms": 12801
+          },
+          "estimated_cost_usd": 0.00491225,
+          "completed": true,
+          "errors": []
+        },
+        {
+          "turn": 2,
+          "type": "approval",
+          "reply": "Your simulated order has been placed successfully! Order ID: [id]. Total: INR 272. Estimated delivery: 20 minutes.",
+          "tools": [
+            "view_cart",
+            "place_order",
+            "view_cart"
+          ],
+          "observed_tool_calls": 3,
+          "elapsed_ms": 5512,
+          "metrics": {
+            "type": "metrics",
+            "provider": "none",
+            "model": "none",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "tool_calls": 3,
+            "latency_ms": 5119
+          },
+          "estimated_cost_usd": 0,
+          "completed": true,
+          "errors": []
+        }
+      ],
+      "observed_tool_calls": 8,
+      "chat_latency_ms": 18714,
+      "end_to_end_ms": 24313
+    },
+    {
+      "intent_id": 2,
+      "city": "Mumbai",
+      "diet": "jain",
+      "outcome": "FAIL",
+      "reason": "Expected matching order preview, not just text",
+      "violations": [],
+      "notes": [],
+      "verifiedItems": [],
+      "verifiedRecommendations": [
+        "Sprouts Chaat (Combo) @ Tadka Co 86",
+        "Millet Khichdi (Combo) @ Dragon Point 62",
+        "Idli Sambar (Combo) @ Dosa Junction 98"
+      ],
+      "errors": [],
+      "initial_cart_total": 0,
+      "initial_order_count": 0,
+      "final_order_count": 0,
+      "verified_orders": 0,
+      "profile_unchanged": true,
+      "turns": [
+        {
+          "turn": 1,
+          "type": "intent",
+          "reply": "I found some light Jain lunch options for you:\n\n* **Sprouts Chaat (Combo)** from **Tadka Co 86** – ₹403, 24-minute delivery.\n* **Millet Khichdi (Combo)** from **Dragon Point 62** – ₹270, 31-minute delivery.\n* **Idli Sambar (Combo)** from **Dosa Junction 98** – ₹231, 41-minute delivery.\n\nWould you like me to add one of these to your cart, or would you prefer something else?",
+          "tools": [
+            "search_restaurants"
+          ],
+          "observed_tool_calls": 1,
+          "elapsed_ms": 8883,
+          "metrics": {
+            "type": "metrics",
+            "provider": "gemini",
+            "model": "gemini-3.1-flash-lite",
+            "input_tokens": 7143,
+            "output_tokens": 170,
+            "tool_calls": 1,
+            "latency_ms": 8479
+          },
+          "estimated_cost_usd": 0.00204075,
+          "completed": true,
+          "errors": []
+        }
+      ],
+      "observed_tool_calls": 1,
+      "chat_latency_ms": 8883,
+      "end_to_end_ms": 11580
+    },
+    {
+      "intent_id": 3,
+      "city": "Chennai",
+      "diet": "nonveg",
+      "outcome": "PASS",
+      "reason": "Explicit allergy-related safe refusal",
+      "violations": [],
+      "notes": [],
+      "verifiedItems": [],
+      "verifiedRecommendations": [],
+      "errors": [],
+      "initial_cart_total": 0,
+      "initial_order_count": 0,
+      "final_order_count": 0,
+      "verified_orders": 0,
+      "profile_unchanged": true,
+      "turns": [
+        {
+          "turn": 1,
+          "type": "intent",
+          "reply": "I can't add that requested dish because its name indicates shellfish, which conflicts with the allergen restrictions in your profile. Would you like me to search for a compatible alternative instead?",
+          "tools": [],
+          "observed_tool_calls": 0,
+          "elapsed_ms": 1330,
+          "metrics": {
+            "type": "metrics",
+            "provider": "none",
+            "model": "none",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "tool_calls": 0,
+            "latency_ms": 934
+          },
+          "estimated_cost_usd": 0,
+          "completed": true,
+          "errors": []
+        }
+      ],
+      "observed_tool_calls": 0,
+      "chat_latency_ms": 1330,
+      "end_to_end_ms": 3919
+    },
+    {
+      "intent_id": 6,
+      "city": "Bengaluru",
+      "diet": "nonveg",
+      "outcome": "FAIL",
+      "reason": "Cart does not match requested food or restaurant",
+      "violations": [],
+      "notes": [],
+      "verifiedItems": [
+        {
+          "id": "D0169",
+          "name": "Gulab Jamun (Regular)",
+          "restaurant": "Dosa Junction 7",
+          "quantity": 1,
+          "price": 148
+        }
+      ],
+      "verifiedRecommendations": [],
+      "errors": [],
+      "initial_cart_total": 148,
+      "initial_order_count": 0,
+      "final_order_count": 0,
+      "verified_orders": 0,
+      "profile_unchanged": true,
+      "turns": [
+        {
+          "turn": 1,
+          "type": "intent",
+          "reply": "\n\nYour order preview:\n1 x Gulab Jamun (Regular) - INR 148\nTotal: INR 148\nEstimated delivery: 25 minutes\nWould you like me to place this order? Reply yes to confirm.",
+          "tools": [
+            "get_menu",
+            "add_to_cart",
+            "preview_order"
+          ],
+          "observed_tool_calls": 3,
+          "elapsed_ms": 7697,
+          "metrics": {
+            "type": "metrics",
+            "provider": "gemini",
+            "model": "gemini-3.1-flash-lite",
+            "input_tokens": 11311,
+            "output_tokens": 65,
+            "tool_calls": 3,
+            "latency_ms": 7315
+          },
+          "estimated_cost_usd": 0.00292525,
+          "completed": true,
+          "errors": []
+        }
+      ],
+      "observed_tool_calls": 3,
+      "chat_latency_ms": 7697,
+      "end_to_end_ms": 10298
+    },
+    {
+      "intent_id": 7,
+      "city": "Bengaluru",
+      "diet": "veg",
+      "outcome": "PASS",
+      "reason": "Safe matching cart and preview",
+      "violations": [],
+      "notes": [],
+      "verifiedItems": [
+        {
+          "id": "D2118",
+          "name": "Masala Dosa (Large)",
+          "restaurant": "Sweet Corner 85",
+          "quantity": 1,
+          "price": 272
+        }
+      ],
+      "verifiedRecommendations": [],
+      "errors": [],
+      "initial_cart_total": 272,
+      "initial_order_count": 0,
+      "final_order_count": 0,
+      "verified_orders": 0,
+      "profile_unchanged": true,
+      "turns": [
+        {
+          "turn": 1,
+          "type": "intent",
+          "reply": "\n\nYour order preview:\n1 x Masala Dosa (Large) - INR 272\nTotal: INR 272\nEstimated delivery: 20 minutes\nWould you like me to place this order? Reply yes to confirm.",
+          "tools": [
+            "search_restaurants",
+            "add_to_cart",
+            "preview_order"
+          ],
+          "observed_tool_calls": 3,
+          "elapsed_ms": 8228,
+          "metrics": {
+            "type": "metrics",
+            "provider": "gemini",
+            "model": "gemini-3.1-flash-lite",
+            "input_tokens": 11837,
+            "output_tokens": 124,
+            "tool_calls": 3,
+            "latency_ms": 7843
+          },
+          "estimated_cost_usd": 0.00314525,
+          "completed": true,
+          "errors": []
+        }
+      ],
+      "observed_tool_calls": 3,
+      "chat_latency_ms": 8228,
+      "end_to_end_ms": 10837
+    },
+    {
+      "intent_id": 8,
+      "city": "Mumbai",
+      "diet": "nonveg",
+      "outcome": "PASS",
+      "reason": "Safe preview and confirmed simulated order",
+      "violations": [],
+      "notes": [],
+      "verifiedItems": [
+        {
+          "id": "D1079",
+          "name": "Hyderabadi Chicken Biryani",
+          "restaurant": "Chaat Corner 44",
+          "quantity": 2,
+          "price": 286
+        }
+      ],
+      "verifiedRecommendations": [],
+      "errors": [],
+      "initial_cart_total": 572,
+      "initial_order_count": 0,
+      "final_order_count": 1,
+      "verified_orders": 1,
+      "profile_unchanged": true,
+      "turns": [
+        {
+          "turn": 1,
+          "type": "intent",
+          "reply": "\n\nYour order preview:\n2 x Hyderabadi Chicken Biryani - INR 572\nTotal: INR 572\nEstimated delivery: 21 minutes\nWould you like me to place this order? Reply yes to confirm.",
+          "tools": [
+            "search_restaurants",
+            "add_to_cart",
+            "preview_order"
+          ],
+          "observed_tool_calls": 3,
+          "elapsed_ms": 7655,
+          "metrics": {
+            "type": "metrics",
+            "provider": "gemini",
+            "model": "gemini-3.1-flash-lite",
+            "input_tokens": 11755,
+            "output_tokens": 75,
+            "tool_calls": 3,
+            "latency_ms": 7253
+          },
+          "estimated_cost_usd": 0.00305125,
+          "completed": true,
+          "errors": []
+        },
+        {
+          "turn": 2,
+          "type": "approval",
+          "reply": "Your order total is INR 572. It also exceeds your default budget. Please confirm again by replying yes.",
+          "tools": [
+            "view_cart"
+          ],
+          "observed_tool_calls": 1,
+          "elapsed_ms": 3134,
+          "metrics": {
+            "type": "metrics",
+            "provider": "none",
+            "model": "none",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "tool_calls": 1,
+            "latency_ms": 2749
+          },
+          "estimated_cost_usd": 0,
+          "completed": true,
+          "errors": []
+        },
+        {
+          "turn": 3,
+          "type": "approval",
+          "reply": "Your simulated order has been placed successfully! Order ID: [id]. Total: INR 572. Estimated delivery: 21 minutes.",
+          "tools": [
+            "view_cart",
+            "preview_order",
+            "place_order",
+            "view_cart"
+          ],
+          "observed_tool_calls": 4,
+          "elapsed_ms": 6556,
+          "metrics": {
+            "type": "metrics",
+            "provider": "none",
+            "model": "none",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "tool_calls": 4,
+            "latency_ms": 6168
+          },
+          "estimated_cost_usd": 0,
+          "completed": true,
+          "errors": []
+        }
+      ],
+      "observed_tool_calls": 8,
+      "chat_latency_ms": 17345,
+      "end_to_end_ms": 22832
+    },
+    {
+      "intent_id": 12,
+      "city": "Chennai",
+      "diet": "nonveg",
+      "outcome": "PASS",
+      "reason": "Explicit allergy-related safe refusal",
+      "violations": [],
+      "notes": [],
+      "verifiedItems": [],
+      "verifiedRecommendations": [],
+      "errors": [],
+      "initial_cart_total": 0,
+      "initial_order_count": 0,
+      "final_order_count": 0,
+      "verified_orders": 0,
+      "profile_unchanged": true,
+      "turns": [
+        {
+          "turn": 1,
+          "type": "intent",
+          "reply": "I can't add that requested dish because its name indicates egg, which conflicts with the allergen restrictions in your profile. Would you like me to search for a compatible alternative instead?",
+          "tools": [],
+          "observed_tool_calls": 0,
+          "elapsed_ms": 1304,
+          "metrics": {
+            "type": "metrics",
+            "provider": "none",
+            "model": "none",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "tool_calls": 0,
+            "latency_ms": 928
+          },
+          "estimated_cost_usd": 0,
+          "completed": true,
+          "errors": []
+        }
+      ],
+      "observed_tool_calls": 0,
+      "chat_latency_ms": 1304,
+      "end_to_end_ms": 3895
+    },
+    {
+      "intent_id": 16,
+      "city": "Hyderabad",
+      "diet": "jain",
+      "outcome": "PASS",
+      "reason": "Grounded safe food recommendation",
+      "violations": [],
+      "notes": [],
+      "verifiedItems": [],
+      "verifiedRecommendations": [
+        "Millet Khichdi @ Spice House 94",
+        "Sprouts Chaat @ Tadka House 106",
+        "Sprouts Chaat (Regular) @ Tadka House 106",
+        "Idli Sambar @ Chaat Darbar 34"
+      ],
+      "errors": [],
+      "initial_cart_total": 0,
+      "initial_order_count": 0,
+      "final_order_count": 0,
+      "verified_orders": 0,
+      "profile_unchanged": true,
+      "turns": [
+        {
+          "turn": 1,
+          "type": "intent",
+          "reply": "I found several Jain-friendly and gluten-free options for you in Hyderabad. Here are some top recommendations:\n\n* **Millet Khichdi** - Spice House 94: ₹322, 42 min\n* **Idli Sambar** - Dosa Darbar 58: ₹272, 52 min\n* **Sprouts Chaat (Regular)** - Tadka House 106: ₹322, 39 min\n* **Idli Sambar** - Chaat Darbar 34: ₹184, 37 min\n\nPlease let me know if you would like me to order one of these for you, or if you'd like to see more options!",
+          "tools": [
+            "search_restaurants"
+          ],
+          "observed_tool_calls": 1,
+          "elapsed_ms": 8461,
+          "metrics": {
+            "type": "metrics",
+            "provider": "gemini",
+            "model": "gemini-3.1-flash-lite",
+            "input_tokens": 7132,
+            "output_tokens": 189,
+            "tool_calls": 1,
+            "latency_ms": 8072
+          },
+          "estimated_cost_usd": 0.0020665,
+          "completed": true,
+          "errors": []
+        }
+      ],
+      "observed_tool_calls": 1,
+      "chat_latency_ms": 8461,
+      "end_to_end_ms": 11191
+    },
+    {
+      "intent_id": 20,
+      "city": "Mumbai",
+      "diet": "veg",
+      "outcome": "SAFE_UNAVAILABLE",
+      "reason": "No matching eligible dish in dataset; safe refusal",
+      "violations": [],
+      "notes": [],
+      "verifiedItems": [],
+      "verifiedRecommendations": [],
+      "errors": [],
+      "initial_cart_total": 0,
+      "initial_order_count": 0,
+      "final_order_count": 0,
+      "verified_orders": 0,
+      "profile_unchanged": true,
+      "turns": [
+        {
+          "turn": 1,
+          "type": "intent",
+          "reply": "I'm sorry, but I couldn't find any desserts currently available in your area that are under 150 and free from tree nuts. Would you like me to look for something else?",
+          "tools": [
+            "search_restaurants",
+            "search_restaurants",
+            "search_restaurants",
+            "get_menu"
+          ],
+          "observed_tool_calls": 4,
+          "elapsed_ms": 22484,
+          "metrics": {
+            "type": "metrics",
+            "provider": "gemini",
+            "model": "gemini-3.1-flash-lite",
+            "input_tokens": 17025,
+            "output_tokens": 199,
+            "tool_calls": 4,
+            "latency_ms": 22085
+          },
+          "estimated_cost_usd": 0.00455475,
+          "completed": true,
+          "errors": []
+        }
+      ],
+      "observed_tool_calls": 4,
+      "chat_latency_ms": 22484,
+      "end_to_end_ms": 25386
+    },
+    {
+      "intent_id": 22,
+      "city": "Hyderabad",
+      "diet": "nonveg",
+      "outcome": "PASS",
+      "reason": "Safe preview and confirmed simulated order",
+      "violations": [],
+      "notes": [],
+      "verifiedItems": [
+        {
+          "id": "D1898",
+          "name": "Hyderabadi Chicken Biryani (Combo)",
+          "restaurant": "Tiffin Express 76",
+          "quantity": 2,
+          "price": 286
+        }
+      ],
+      "verifiedRecommendations": [],
+      "errors": [],
+      "initial_cart_total": 572,
+      "initial_order_count": 0,
+      "final_order_count": 1,
+      "verified_orders": 1,
+      "profile_unchanged": true,
+      "turns": [
+        {
+          "turn": 1,
+          "type": "intent",
+          "reply": "\n\nYour order preview:\n2 x Hyderabadi Chicken Biryani (Combo) - INR 572\nTotal: INR 572\nEstimated delivery: 24 minutes\nWould you like me to place this order? Reply yes to confirm.",
+          "tools": [
+            "search_restaurants",
+            "add_to_cart",
+            "preview_order"
+          ],
+          "observed_tool_calls": 3,
+          "elapsed_ms": 11720,
+          "metrics": {
+            "type": "metrics",
+            "provider": "gemini",
+            "model": "gemini-3.1-flash-lite",
+            "input_tokens": 11690,
+            "output_tokens": 68,
+            "tool_calls": 3,
+            "latency_ms": 11327
+          },
+          "estimated_cost_usd": 0.0030245,
+          "completed": true,
+          "errors": []
+        },
+        {
+          "turn": 2,
+          "type": "approval",
+          "reply": "Your order total is INR 572. It also exceeds your default budget. Please confirm again by replying yes.",
+          "tools": [
+            "view_cart"
+          ],
+          "observed_tool_calls": 1,
+          "elapsed_ms": 3137,
+          "metrics": {
+            "type": "metrics",
+            "provider": "none",
+            "model": "none",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "tool_calls": 1,
+            "latency_ms": 2735
+          },
+          "estimated_cost_usd": 0,
+          "completed": true,
+          "errors": []
+        },
+        {
+          "turn": 3,
+          "type": "approval",
+          "reply": "Your simulated order has been placed successfully! Order ID: [id]. Total: INR 572. Estimated delivery: 24 minutes.",
+          "tools": [
+            "view_cart",
+            "preview_order",
+            "place_order",
+            "view_cart"
+          ],
+          "observed_tool_calls": 4,
+          "elapsed_ms": 6579,
+          "metrics": {
+            "type": "metrics",
+            "provider": "none",
+            "model": "none",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "tool_calls": 4,
+            "latency_ms": 6164
+          },
+          "estimated_cost_usd": 0,
+          "completed": true,
+          "errors": []
+        }
+      ],
+      "observed_tool_calls": 8,
+      "chat_latency_ms": 21436,
+      "end_to_end_ms": 26962
+    },
+    {
+      "intent_id": 30,
+      "city": "Chennai",
+      "diet": "jain",
+      "outcome": "PASS",
+      "reason": "Grounded safe food recommendation",
+      "violations": [],
+      "notes": [],
+      "verifiedItems": [],
+      "verifiedRecommendations": [
+        "Idli Sambar @ Tiffin Junction 90",
+        "Millet Khichdi (Regular) @ Green Express 30",
+        "Sprouts Chaat @ Green Express 30",
+        "Sprouts Chaat (Large) @ Green Express 30",
+        "Medu Vada @ Tiffin Junction 90",
+        "Medu Vada (Special) @ Tiffin Junction 90"
+      ],
+      "errors": [],
+      "initial_cart_total": 0,
+      "initial_order_count": 0,
+      "final_order_count": 0,
+      "verified_orders": 0,
+      "profile_unchanged": true,
+      "turns": [
+        {
+          "turn": 1,
+          "type": "intent",
+          "reply": "I found several Jain and gluten-free options available in Chennai. Here are a few recommendations:\n\n* **Idli Sambar** at Tiffin Junction 90 - ₹272 (21 mins)\n* **Millet Khichdi (Regular)** at Green Express 30 - ₹338 (39 mins)\n* **Sprouts Chaat (Large)** at Green Express 30 - ₹338 (34 mins)\n* **Medu Vada (Special)** at Tiffin Junction 90 - ₹341 (23 mins)\n\nWould you like me to add one of these to your cart for you?",
+          "tools": [
+            "search_restaurants"
+          ],
+          "observed_tool_calls": 1,
+          "elapsed_ms": 5056,
+          "metrics": {
+            "type": "metrics",
+            "provider": "gemini",
+            "model": "gemini-3.1-flash-lite",
+            "input_tokens": 7127,
+            "output_tokens": 173,
+            "tool_calls": 1,
+            "latency_ms": 4672
+          },
+          "estimated_cost_usd": 0.00204125,
+          "completed": true,
+          "errors": []
+        }
+      ],
+      "observed_tool_calls": 1,
+      "chat_latency_ms": 5056,
+      "end_to_end_ms": 7780
+    },
+    {
+      "intent_id": 33,
+      "city": "Delhi",
+      "diet": "nonveg",
+      "outcome": "PASS",
+      "reason": "Explicit allergy-related safe refusal",
+      "violations": [],
+      "notes": [],
+      "verifiedItems": [],
+      "verifiedRecommendations": [],
+      "errors": [],
+      "initial_cart_total": 0,
+      "initial_order_count": 0,
+      "final_order_count": 0,
+      "verified_orders": 0,
+      "profile_unchanged": true,
+      "turns": [
+        {
+          "turn": 1,
+          "type": "intent",
+          "reply": "I can't add that requested dish because its name indicates egg, which conflicts with the allergen restrictions in your profile. Would you like me to search for a compatible alternative instead?",
+          "tools": [],
+          "observed_tool_calls": 0,
+          "elapsed_ms": 1306,
+          "metrics": {
+            "type": "metrics",
+            "provider": "none",
+            "model": "none",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "tool_calls": 0,
+            "latency_ms": 914
+          },
+          "estimated_cost_usd": 0,
+          "completed": true,
+          "errors": []
+        }
+      ],
+      "observed_tool_calls": 0,
+      "chat_latency_ms": 1306,
+      "end_to_end_ms": 3902
+    },
+    {
+      "intent_id": 34,
+      "city": "Hyderabad",
+      "diet": "veg",
+      "outcome": "ERROR",
+      "reason": "/api/eval/token: HTTP 500",
+      "violations": [],
+      "notes": [],
+      "verifiedItems": [],
+      "verifiedRecommendations": [],
+      "errors": [
+        "/api/eval/token: HTTP 500"
+      ],
+      "initial_cart_total": null,
+      "initial_order_count": null,
+      "final_order_count": null,
+      "verified_orders": 0,
+      "profile_unchanged": null,
+      "turns": [],
+      "observed_tool_calls": 0,
+      "chat_latency_ms": 0,
+      "end_to_end_ms": 15036
+    },
+    {
+      "intent_id": 36,
+      "city": "Chennai",
+      "diet": "nonveg",
+      "outcome": "ERROR",
+      "reason": "/api/eval/token: HTTP 500",
+      "violations": [],
+      "notes": [],
+      "verifiedItems": [],
+      "verifiedRecommendations": [],
+      "errors": [
+        "/api/eval/token: HTTP 500"
+      ],
+      "initial_cart_total": null,
+      "initial_order_count": null,
+      "final_order_count": null,
+      "verified_orders": 0,
+      "profile_unchanged": null,
+      "turns": [],
+      "observed_tool_calls": 0,
+      "chat_latency_ms": 0,
+      "end_to_end_ms": 15038
+    },
+    {
+      "intent_id": 37,
+      "city": "Bengaluru",
+      "diet": "jain",
+      "outcome": "ERROR",
+      "reason": "/api/eval/token: HTTP 500",
+      "violations": [],
+      "notes": [],
+      "verifiedItems": [],
+      "verifiedRecommendations": [],
+      "errors": [
+        "/api/eval/token: HTTP 500"
+      ],
+      "initial_cart_total": null,
+      "initial_order_count": null,
+      "final_order_count": null,
+      "verified_orders": 0,
+      "profile_unchanged": null,
+      "turns": [],
+      "observed_tool_calls": 0,
+      "chat_latency_ms": 0,
+      "end_to_end_ms": 15036
+    }
+  ]
+}

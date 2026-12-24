@@ -232,7 +232,7 @@ export function createAgentTools(
         operation: "add",
         dish_id: choice.id,
         quantity: 1,
-        ...required,
+        constraints: required,
       }
     );
 
@@ -553,4 +553,5 @@ export function createAgentTools(
     tryDelegatedSelection,
   };
 }
+
 
