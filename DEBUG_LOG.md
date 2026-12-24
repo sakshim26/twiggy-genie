@@ -301,3 +301,36 @@ Weather attribution: Open-Meteo (https://open-meteo.com/).
 The free hosted weather API is used for non-commercial
 demonstration purposes.
 
+
+## Module 10C - Collaborative group ordering
+
+Implemented authenticated multi-user group ordering with:
+
+- Private, rotatable, hashed invitation codes.
+- Host and participant authorization.
+- Same-city membership enforcement.
+- Individual participant contributions.
+- Combined dietary restrictions and allergen exclusions.
+- Transactional shared budget enforcement.
+- Automatic shared basket refresh every 10 seconds.
+- Host-only transfer into an empty personal cart.
+- Existing preview and explicit confirmation workflow.
+
+Verification:
+- All three database migrations applied successfully.
+- All 18 group ordering API integration checks passed.
+- TypeScript validation passed.
+- Manual testing using two independent browser sessions passed.
+- Guest contribution exceeding INR 1000 group limit was rejected.
+- INR 675 shared basket transferred successfully without placing an order.
+- Additional confirmation required because host default budget was INR 300.
+- Simulated order placed only after explicit additional confirmation.
+- Guest remained isolated from host cart and order placement.
+
+Design decisions:
+- Shared dishes follow the strictest participant diet and combined allergen exclusions.
+- Group restrictions are preserved in the transferred cart.
+- Transferred groups become immutable.
+- Group status indicates transfer to checkout, not payment or delivery.
+- Polling is used instead of a second SSE connection to simplify coordination.
+

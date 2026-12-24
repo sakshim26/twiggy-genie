@@ -9,6 +9,7 @@ import {
   ShieldCheck,
   ShoppingBag,
   Truck,
+  Users,
   LogOut,
   RefreshCw,
   LoaderCircle,
@@ -30,6 +31,7 @@ import ChatPanel, { type DisplayMessage } from "./ChatPanel";
 import CartPanel from "./CartPanel";
 import ProfileFieldsForm from "./ProfileFieldsForm";
 import OrderHistory from "./OrderHistory";
+import GroupOrders from "./GroupOrders";
 import type { OrderPreference } from "@/lib/frontend/types";
 
 interface Props {
@@ -48,7 +50,7 @@ export default function GenieWorkspace({
   const [pending, setPending] = useState<PendingPreview | null>(null);
   const [lastOrderId, setLastOrderId] = useState<string | null>(null);
 
-  const [view, setView] = useState<"chat" | "profile" | "orders">("chat");
+  const [view, setView] = useState<"chat" | "profile" | "orders" | "group">("chat");
   const [draft, setDraft] = useState<ProfileFields>(user);
   const [usual, setUsual] = useState<OrderPreference | null>(null);
 
@@ -60,6 +62,16 @@ export default function GenieWorkspace({
   const [saved, setSaved] = useState(false);
 
   const lock = useRef(false);
+
+  useEffect(() => {
+    const invitation = new URLSearchParams(
+      window.location.hash.slice(1)
+    ).get("group");
+
+    if (invitation) {
+      setView("group");
+    }
+  }, []);
 
   const synchronize = useCallback(async (includeHistory: boolean) => {
     const [nextCart, conversation] = await Promise.all([
@@ -471,6 +483,7 @@ export default function GenieWorkspace({
               type="button"
               className={view === "chat" ? "nav-button active" : "nav-button"}
               aria-current={view === "chat" ? "page" : undefined}
+              disabled={busy && view === "group"}
               onClick={() => setView("chat")}
             >
               <MessageCircle size={19} /> Genie chat
@@ -498,6 +511,16 @@ export default function GenieWorkspace({
               onClick={() => setView("orders")}
             >
               <ShoppingBag size={19} /> Order history
+            </button>
+
+            <button
+              type="button"
+              className={view === "group" ? "nav-button active" : "nav-button"}
+              aria-current={view === "group" ? "page" : undefined}
+              disabled={busy}
+              onClick={() => setView("group")}
+            >
+              <Users size={19} /> Group orders
             </button>
 
             {lastOrderId && (
@@ -573,6 +596,29 @@ export default function GenieWorkspace({
               void sendMessage(`Reorder order ${orderId}`);
             }}
           />
+        ) : view === "group" ? (
+          <GroupOrders
+            key={user.id}
+            user={user}
+            disabled={!ready || busy}
+            hasPersonalCart={Boolean(cart?.items.length)}
+            beginAction={acquire}
+            endAction={release}
+            onTransferred={snapshot => {
+              setCart(snapshot);
+              setPending(null);
+              setView("chat");
+            }}
+            onTransferFailure={async () => {
+              try {
+                await synchronize(false);
+              } catch {
+                setPending(null);
+                setReady(false);
+                setError("Refresh your workspace before checking out.");
+              }
+            }}
+          />
         ) : (
           <section className="preferences-panel">
             <h2>Your preferences</h2>
@@ -630,6 +676,7 @@ export default function GenieWorkspace({
     </main>
   );
 }
+
 
 
 
