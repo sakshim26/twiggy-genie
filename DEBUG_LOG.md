@@ -334,3 +334,65 @@ Design decisions:
 - Group status indicates transfer to checkout, not payment or delivery.
 - Polling is used instead of a second SSE connection to simplify coordination.
 
+
+## Module 11: Production Deployment and Infrastructure Optimization
+
+Date: 2026-12-24
+
+### Deployment
+
+- Hosted the Next.js application on Vercel Hobby.
+- Connected the GitHub main branch to production deployment.
+- Configured Neon PostgreSQL and model providers through environment variables.
+- Set the production application origin to https://twiggy-genie-sakshi-m.vercel.app.
+- Verified public demo access, simulated checkout and live order tracking.
+- Verified the production health endpoint.
+- Passed all 15 production MCP integration checks.
+
+### Build Warnings
+
+Observed non-blocking npm configuration, ESLint peer-dependency and esbuild install-script warnings.
+
+The production build completed successfully, and subsequent runtime tests passed. Dependency changes were deferred rather than introducing unnecessary deployment regressions.
+
+### Performance Investigation
+
+The initial production smoke evaluation passed all three selected cases but recorded an average end-to-end latency of 48.28 seconds.
+
+The PostgreSQL hostname identified the Neon database region as ap-southeast-1.
+
+Vercel function execution was moved to Singapore (sin1) to reduce application-to-database network latency.
+
+### Comparative Production Evaluation
+
+Selected official intent IDs: 1, 3, 16.
+
+| Metric | Before | After |
+|---|---:|---:|
+| Passed cases | 3/3 | 3/3 |
+| Constraint violations | 0 | 0 |
+| Average chat latency (ms) | 30835 | 4121.67 |
+| Average end-to-end latency (ms) | 48282 | 6516.67 |
+| P95 end-to-end latency (ms) | 93750 | 14337 |
+| Average observed tool calls | 2.67 | 2.33 |
+| Estimated reported model cost (USD) | 0.00589925 | 0.002158 |
+
+Observed average end-to-end latency decreased by approximately 86.5%.
+
+Case 1 recovered a verified cart and confirmation preview after a model interruption. Case 16 passed grounded recommendation scoring, although the displayed response ended mid-sentence.
+
+The comparison contains only three selected cases and does not establish full-dataset performance or isolate every possible source of latency variation.
+
+Reports:
+- evaluations/deployed-smoke.json
+- evaluations/deployed-singapore.json
+
+Status: Production deployment and selected smoke evaluation verified.
+
+## Module 12: Project Documentation
+
+Replaced the default Next.js README with project-specific documentation.
+
+Added architecture documentation and an explicit AI usage disclosure.
+
+Preserved baseline, targeted, retest and production evaluation evidence separately.

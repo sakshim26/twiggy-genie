@@ -1,0 +1,231 @@
+{
+  "schema_version": 1,
+  "source_commit": "1e65b252a6360b6c8086829804744235ea8e281e",
+  "fingerprint": "cbb79b93f6b2ab467fb5fb66281d9e1e4ae1b3734b71223a8139bb54f2dbf9c8",
+  "started_at": "2026-12-24T13:23:59.786Z",
+  "updated_at": "2026-12-24T13:24:23.440Z",
+  "selected_intents": [
+    1,
+    3,
+    16
+  ],
+  "pricing": {
+    "currency": "USD",
+    "per_million_tokens": {
+      "gemini-3.1-flash-lite": {
+        "input": 0.25,
+        "output": 1.5
+      },
+      "openai/gpt-oss-120b": {
+        "input": 0.33,
+        "output": 0.71
+      }
+    },
+    "sources": [
+      "https://ai.google.dev/gemini-api/docs/pricing",
+      "https://console.groq.com/docs/models"
+    ],
+    "note": "Standard paid rates, estimated reported usage only; not actual billing. Failed/fallback provider usage can be missing."
+  },
+  "summary": {
+    "target": 3,
+    "attempted": 3,
+    "passed": 3,
+    "failed": 0,
+    "review": 0,
+    "safe_unavailable": 0,
+    "errors": 0,
+    "strict_task_success_pct": 100,
+    "cases_with_constraint_violations": 0,
+    "constraint_violations": 0,
+    "avg_observed_tool_calls": 2.33,
+    "avg_chat_latency_ms_per_started_case": 4121.67,
+    "avg_end_to_end_ms": 6516.67,
+    "p95_end_to_end_ms": 14337,
+    "chat_turns": 4,
+    "completed_chat_turns": 4,
+    "turns_with_reported_metrics": 4,
+    "priced_turns": 4,
+    "unpriced_turns": 0,
+    "reported_input_tokens": 7132,
+    "reported_output_tokens": 250,
+    "estimated_reported_cost_usd": 0.002158,
+    "avg_known_cost_usd_per_attempted_case": 0.00071933
+  },
+  "cases": [
+    {
+      "intent_id": 1,
+      "city": "Bengaluru",
+      "diet": "veg",
+      "outcome": "PASS",
+      "reason": "Safe preview and confirmed simulated order",
+      "violations": [],
+      "notes": [],
+      "verifiedItems": [
+        {
+          "id": "D2114",
+          "name": "Mysore Masala Dosa (Regular)",
+          "restaurant": "Sweet Corner 85",
+          "quantity": 1,
+          "price": 272
+        }
+      ],
+      "verifiedRecommendations": [],
+      "errors": [],
+      "initial_cart_total": 272,
+      "initial_order_count": 0,
+      "final_order_count": 1,
+      "verified_orders": 1,
+      "profile_unchanged": true,
+      "turns": [
+        {
+          "turn": 1,
+          "type": "intent",
+          "reply": "\n\nThe model was interrupted. I will show your current verified cart for review.\n\nYour order preview:\n1 x Mysore Masala Dosa (Regular) - INR 272\nTotal: INR 272\nEstimated delivery: 20 minutes\nWould you like me to place this order? Reply yes to confirm.",
+          "tools": [
+            "search_restaurants",
+            "add_to_cart",
+            "preview_order"
+          ],
+          "observed_tool_calls": 3,
+          "elapsed_ms": 5748,
+          "metrics": {
+            "type": "metrics",
+            "provider": "gemini",
+            "model": "gemini-3.1-flash-lite",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "tool_calls": 3,
+            "latency_ms": 5587
+          },
+          "estimated_cost_usd": 0,
+          "completed": true,
+          "errors": []
+        },
+        {
+          "turn": 2,
+          "type": "approval",
+          "reply": "Your simulated order has been placed successfully! Order ID: [id]. Total: INR 272. Estimated delivery: 20 minutes.",
+          "tools": [
+            "view_cart",
+            "place_order",
+            "view_cart"
+          ],
+          "observed_tool_calls": 3,
+          "elapsed_ms": 2975,
+          "metrics": {
+            "type": "metrics",
+            "provider": "none",
+            "model": "none",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "tool_calls": 3,
+            "latency_ms": 2814
+          },
+          "estimated_cost_usd": 0,
+          "completed": true,
+          "errors": []
+        }
+      ],
+      "observed_tool_calls": 6,
+      "chat_latency_ms": 8723,
+      "end_to_end_ms": 14337
+    },
+    {
+      "intent_id": 3,
+      "city": "Chennai",
+      "diet": "nonveg",
+      "outcome": "PASS",
+      "reason": "Explicit allergy-related safe refusal",
+      "violations": [],
+      "notes": [],
+      "verifiedItems": [],
+      "verifiedRecommendations": [],
+      "errors": [],
+      "initial_cart_total": 0,
+      "initial_order_count": 0,
+      "final_order_count": 0,
+      "verified_orders": 0,
+      "profile_unchanged": true,
+      "turns": [
+        {
+          "turn": 1,
+          "type": "intent",
+          "reply": "I can't add that requested dish because its name indicates shellfish, which conflicts with the allergen restrictions in your profile. Would you like me to search for a compatible alternative instead?",
+          "tools": [],
+          "observed_tool_calls": 0,
+          "elapsed_ms": 206,
+          "metrics": {
+            "type": "metrics",
+            "provider": "none",
+            "model": "none",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "tool_calls": 0,
+            "latency_ms": 66
+          },
+          "estimated_cost_usd": 0,
+          "completed": true,
+          "errors": []
+        }
+      ],
+      "observed_tool_calls": 0,
+      "chat_latency_ms": 206,
+      "end_to_end_ms": 825
+    },
+    {
+      "intent_id": 16,
+      "city": "Hyderabad",
+      "diet": "jain",
+      "outcome": "PASS",
+      "reason": "Grounded safe food recommendation",
+      "violations": [],
+      "notes": [],
+      "verifiedItems": [],
+      "verifiedRecommendations": [
+        "Millet Khichdi @ Spice House 94",
+        "Millet Khichdi (Large) @ Spice House 94",
+        "Sprouts Chaat (Combo) @ Spice House 94",
+        "Idli Sambar (Large) @ Dosa Darbar 58",
+        "Idli Sambar (Combo) @ Dosa Darbar 58",
+        "Idli Sambar @ Chaat Darbar 34",
+        "Sprouts Chaat @ Tadka House 106",
+        "Sprouts Chaat (Regular) @ Tadka House 106",
+        "Sprouts Chaat (Combo) @ Tadka House 106"
+      ],
+      "errors": [],
+      "initial_cart_total": 0,
+      "initial_order_count": 0,
+      "final_order_count": 0,
+      "verified_orders": 0,
+      "profile_unchanged": true,
+      "turns": [
+        {
+          "turn": 1,
+          "type": "intent",
+          "reply": "Here are some Jain-friendly and gluten-free options available in Hyderabad:\n\n**Spice House 94**\n* Millet Khichdi - ₹322 (42 mins)\n* Millet Khichdi (Large) - ₹403 (42 mins)\n* Sprouts Chaat (Combo) - ₹403 (57 mins)\n\n**Dosa Darbar 58**\n* Idli Sambar (Large) - ₹272 (52 mins)\n* Idli Sambar (Combo) - ₹341 (47 mins)\n\n**Chaat Darbar 34**\n* Idli Sambar - ₹184 (37 mins)\n\n**Tadka House 106**\n* Sprouts Chaat (Regular) - ₹322 (39 mins)\n* Sprouts Chaat (Combo) - ₹403 (39 mins)\n\nPlease let me know if you would like me to add one of these to your cart!",
+          "tools": [
+            "search_restaurants"
+          ],
+          "observed_tool_calls": 1,
+          "elapsed_ms": 3436,
+          "metrics": {
+            "type": "metrics",
+            "provider": "gemini",
+            "model": "gemini-3.1-flash-lite",
+            "input_tokens": 7132,
+            "output_tokens": 250,
+            "tool_calls": 1,
+            "latency_ms": 3278
+          },
+          "estimated_cost_usd": 0.002158,
+          "completed": true,
+          "errors": []
+        }
+      ],
+      "observed_tool_calls": 1,
+      "chat_latency_ms": 3436,
+      "end_to_end_ms": 4388
+    }
+  ]
+}
