@@ -265,3 +265,39 @@ Text chat remains available as a fallback.
 All 7 multilingual test groups, 8 allergy-routing checks,
 18 scoring checks and TypeScript verification passed.
 
+
+## Module 10B - Context-aware recommendations
+
+Date: 2026-12-24
+
+Implemented authenticated city-level weather retrieval
+using Open-Meteo and meal-period classification in IST.
+
+Weather information is cached per server instance.
+A weather service failure falls back to meal-period
+recommendations without interrupting commerce.
+
+Added a contextual recommendation panel to the Genie chat.
+
+All food suggestions use verified MCP catalogue searches
+and the authenticated user's profile and default budget.
+
+Improved recommendation diversity by removing repeated
+dish-and-restaurant combinations and limiting each search
+category to two recommendations.
+
+Live verification:
+- Weather API verified for Bengaluru.
+- Contextual recommendation UI verified for Mumbai.
+- Jain profile, peanut restriction and INR 300 budget:
+  two matching Millet Khichdi options at INR 270 each.
+- Three MCP tool calls, approximately 4.4 seconds.
+- No cart mutation or automatic order placement.
+
+All six contextual recommendation test groups and
+four weather service integration checks passed.
+
+Weather attribution: Open-Meteo (https://open-meteo.com/).
+The free hosted weather API is used for non-commercial
+demonstration purposes.
+

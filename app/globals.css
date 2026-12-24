@@ -2236,3 +2236,102 @@ textarea:focus-visible {
   }
 }
 
+
+/* Context-aware recommendations */
+
+.context-suggestion {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin: 12px 20px 0;
+  padding: 12px 14px;
+  border: 1px solid #dedfea;
+  border-radius: 14px;
+  background: #f7f6fb;
+}
+
+.context-info {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+
+.context-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: #eae8f6;
+  color: #384567;
+}
+
+.context-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.context-copy strong {
+  color: #17243c;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.context-detail {
+  color: #697387;
+  font-size: 12px;
+  text-transform: capitalize;
+}
+
+.context-source {
+  color: #70798b;
+  font-size: 10px;
+  text-decoration: none;
+}
+
+a.context-source:hover {
+  text-decoration: underline;
+}
+
+.context-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 9px 12px;
+  border: 0;
+  border-radius: 9px;
+  background: #17243c;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.context-action:hover:not(:disabled) {
+  background: #30405d;
+}
+
+.context-action:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+  .context-suggestion {
+    margin: 10px 12px 0;
+    gap: 10px;
+    padding: 10px;
+  }
+
+  .context-action {
+    width: 100%;
+  }
+}
+

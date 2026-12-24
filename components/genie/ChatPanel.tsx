@@ -17,6 +17,7 @@ import {
 import type { User, ChatMessage, OrderPreference } from "@/lib/frontend/types";
 import LiveOrderCard from "./LiveOrderCard";
 import VoiceControls from "./VoiceControls";
+import ContextSuggestions from "./ContextSuggestions";
 
 export interface ToolTrace {
   id: string;
@@ -188,6 +189,15 @@ export default function ChatPanel({
           <span /> MCP-enabled
         </span>
       </div>
+
+      <ContextSuggestions
+        userId={user.id}
+        city={user.city}
+        disabled={busy || disabled || voiceRecording}
+        onSuggest={() =>
+          onSend("Suggest food for the current time and weather")
+        }
+      />
 
       {lastOrderId && (
         <LiveOrderCard
@@ -382,6 +392,7 @@ export default function ChatPanel({
     </section>
   );
 }
+
 
 
 

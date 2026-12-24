@@ -1,4 +1,8 @@
 ﻿import {
+  isContextSuggestionRequest,
+  processContextSuggestions,
+} from "./context-suggestions";
+import {
   parseLocalizedDiscovery,
   processLocalizedDiscovery,
 } from "./localized-discovery";
@@ -164,6 +168,20 @@ export async function runGenieTurn({
       }
     } else if (allergyRefusal !== null) {
       speak(allergyRefusal);
+    } else if (isContextSuggestionRequest(message)) {
+      executor = await createMcpExecutor(
+        baseUrl,
+        token,
+        emit
+      );
+
+      speak(
+        await processContextSuggestions(
+          user.city,
+          user.budget,
+          executor
+        )
+      );
     } else if (parseLocalizedDiscovery(message) !== null) {
       executor = await createMcpExecutor(
         baseUrl,
@@ -545,6 +563,7 @@ export async function runGenieTurn({
     });
   }
 }
+
 
 
 
