@@ -1,4 +1,5 @@
-﻿import type { OrderConstraints } from "@/lib/schemas/commerce";
+﻿import { normalizeHinglishText } from "./hinglish";
+import type { OrderConstraints } from "@/lib/schemas/commerce";
 
 const allergenPatterns: Record<string, string> = {
   peanut: "peanuts?|groundnuts?",
@@ -14,7 +15,7 @@ const allergenPatterns: Record<string, string> = {
 export function extractRequestConstraints(
   message: string
 ): OrderConstraints {
-  const text = message.toLowerCase();
+  const text = normalizeHinglishText(message);
 
   const constraints: OrderConstraints = {};
 
@@ -162,7 +163,7 @@ export function isDelegatedOrder(
   message: string,
   constraints: OrderConstraints
 ): boolean {
-  const text = message.toLowerCase();
+  const text = normalizeHinglishText(message);
 
   if (
     /\b(?:do not|don't|dont|never|just recommend|only suggest)\b/.test(text)
@@ -187,4 +188,5 @@ export function isDelegatedOrder(
 
   return delegatesChoice && meaningfulConstraints;
 }
+
 

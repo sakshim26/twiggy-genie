@@ -16,6 +16,7 @@ import {
 
 import type { User, ChatMessage, OrderPreference } from "@/lib/frontend/types";
 import LiveOrderCard from "./LiveOrderCard";
+import VoiceControls from "./VoiceControls";
 
 export interface ToolTrace {
   id: string;
@@ -123,6 +124,14 @@ export default function ChatPanel({
   onOpenOrders,
 }: Props) {
   const [input, setInput] = useState("");
+  const [voiceRecording, setVoiceRecording] = useState(false);
+
+  const latestReply =
+    messages.slice().reverse().find(
+      message =>
+        message.role === "assistant" &&
+        Boolean(message.content)
+    )?.content || "";
   const scrollRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -133,7 +142,7 @@ export default function ChatPanel({
 
   function submit() {
     const message = input.trim();
-    if (!message || busy || disabled) return;
+    if (!message || busy || disabled || voiceRecording) return;
     setInput("");
     onSend(message);
   }
@@ -185,7 +194,7 @@ export default function ChatPanel({
           key={lastOrderId}
           orderId={lastOrderId}
           compact
-          disabled={busy || disabled}
+          disabled={busy || disabled || voiceRecording}
           onOpenOrders={onOpenOrders}
         />
       )}
@@ -220,7 +229,7 @@ export default function ChatPanel({
                   key={prompt.label}
                   type="button"
                   className="suggestion-card"
-                  disabled={busy || disabled}
+                  disabled={busy || disabled || voiceRecording}
                   onClick={() => onSend(prompt.message)}
                 >
                   <span className="suggestion-icon">{prompt.icon}</span>
@@ -304,7 +313,7 @@ export default function ChatPanel({
             type="button"
             className="usual-suggestion"
             title="Prepare your previously ordered favourite"
-            disabled={busy || disabled}
+            disabled={busy || disabled || voiceRecording}
             onClick={() => onSend("Order my usual")}
           >
             <Sparkles size={15} />
@@ -344,12 +353,27 @@ export default function ChatPanel({
           <button
             className="send-button"
             type="submit"
-            disabled={!input.trim() || busy || disabled}
+            disabled={!input.trim() || busy || disabled || voiceRecording}
             aria-label="Send message"
           >
             <Send size={19} />
           </button>
         </form>
+
+        <VoiceControls
+          disabled={busy || disabled}
+          listening={voiceRecording}
+          reply={latestReply}
+          onListeningChange={setVoiceRecording}
+          onTranscript={transcript => {
+            setInput(previous =>
+              [previous.trim(), transcript.trim()]
+                .filter(Boolean)
+                .join(" ")
+                .slice(0, 2000)
+            );
+          }}
+        />
 
         <p className="composer-note">
           Genie always requires your confirmation before placing an order.
@@ -358,5 +382,6 @@ export default function ChatPanel({
     </section>
   );
 }
+
 
 

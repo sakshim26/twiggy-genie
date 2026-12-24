@@ -1,4 +1,5 @@
-﻿import {
+﻿import { parseHinglishQuantity } from "./hinglish";
+import {
   cartOutputSchema,
   previewOutputSchema,
 } from "@/lib/mcp/schemas";
@@ -40,6 +41,12 @@ function normalize(message: string) {
 export function parseQuantityChange(
   message: string
 ): number | null {
+  const localizedQuantity = parseHinglishQuantity(message);
+
+  if (localizedQuantity !== null) {
+    return localizedQuantity;
+  }
+
   const match = normalize(message).match(
     /^(?:please )?(?:make (?:it|that)|(?:set|change)(?: the)? quantity to) (\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|twenty)(?: please)?$/
   );
@@ -166,3 +173,4 @@ export async function processFastPath(
     pending,
   };
 }
+

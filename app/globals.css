@@ -2157,3 +2157,82 @@ textarea:focus-visible {
 .genie-shell {
   width: 100%;
 }
+
+/* Voice ordering controls */
+
+.voice-controls {
+  margin-top: 10px;
+}
+
+.voice-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.voice-button,
+.voice-language {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 7px 11px;
+  border: 1px solid #dedfea;
+  border-radius: 10px;
+  background: #f8f7fc;
+  color: #26344e;
+  font-size: 12px;
+  font-weight: 600;
+  transition: background 150ms ease, border-color 150ms ease;
+}
+
+.voice-button,
+.voice-language {
+  cursor: pointer;
+}
+
+.voice-button:hover:not(:disabled),
+.voice-language:hover:not(:disabled) {
+  background: #eceaf7;
+  border-color: #b7b4d2;
+}
+
+.voice-button[data-active="true"] {
+  background: #17243c;
+  border-color: #17243c;
+  color: #ffffff;
+}
+
+.voice-button:disabled,
+.voice-language:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.voice-button:focus-visible,
+.voice-language:focus-visible {
+  outline: 2px solid #7979ad;
+  outline-offset: 2px;
+}
+
+.voice-notice {
+  margin: 7px 0 0;
+  color: #697387;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+@media (max-width: 600px) {
+  .voice-toolbar {
+    gap: 6px;
+  }
+
+  .voice-button,
+  .voice-language {
+    padding: 6px 8px;
+    font-size: 11px;
+  }
+}
+

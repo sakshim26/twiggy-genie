@@ -219,3 +219,49 @@ request using the verified cart and a fresh confirmation preview.
 Focused retests are reported separately and are not presented
 as a new full-dataset success rate.
 
+
+## Module 10A - Voice ordering and multilingual support
+
+Date: 2026-12-24
+
+Implemented browser-native speech recognition and speech
+synthesis with English (India) and Hindi language selection.
+
+Voice messages populate an editable composer. They are never
+submitted automatically, including confirmation messages.
+
+Added deterministic Hindi and Hinglish budget, diet, allergen,
+quantity and explicit confirmation handling.
+
+Initial Hinglish voice discovery successfully made three MCP
+search calls but failed to complete its model response.
+Introduced a conservative localized discovery route that
+returns verified MCP recommendations without LLM inference.
+
+Live verification:
+
+- Hinglish spicy vegetarian discovery under INR 300:
+  1 MCP call, 3.0 seconds, zero LLM tokens.
+
+- Hindi Jain discovery under INR 300 without peanuts:
+  1 MCP call, 2.7 seconds, zero LLM tokens.
+
+- Hindi Masala Dosa ordering:
+  recovered the verified cart and preview after model interruption.
+
+- Hindi quantity reduction:
+  3 MCP calls, 5.0 seconds, zero LLM tokens.
+
+- Explicit Hindi confirmation:
+  simulated order placed successfully, cart cleared.
+
+A speech recognition variation in the Hindi quantity increase
+was handled by the existing LLM route.
+
+Browser recognition availability and pronunciation depend on
+the browser, installed voices and speech recognition service.
+Text chat remains available as a fallback.
+
+All 7 multilingual test groups, 8 allergy-routing checks,
+18 scoring checks and TypeScript verification passed.
+

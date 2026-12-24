@@ -9,15 +9,19 @@ import type { OrderPreview } from "./tools";
 import type { McpExecutor } from "./mcp-executor";
 import type { EmitEvent } from "./events";
 
+function normalizeConfirmation(message: string): string {
+  return message
+    .normalize("NFKC")
+    .trim()
+    .toLowerCase()
+    .replace(/[.!।]+$/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
 export function isApproval(
   message: string
 ): boolean {
-  const normalized = message
-    .trim()
-    .toLowerCase()
-    .replace(/[.!]+$/g, "")
-    .replace(/\s+/g, " ");
-
   return new Set([
     "yes",
     "yes please",
@@ -35,15 +39,43 @@ export function isApproval(
     "order kar do",
     "confirm kar do",
     "haan kar do",
-  ]).has(normalized);
+    "haan order kar do",
+    "haan, order kar do",
+    "हाँ",
+    "हां",
+    "जी हाँ",
+    "जी हां",
+    "हाँ कर दो",
+    "हां कर दो",
+    "ऑर्डर कर दो",
+    "हाँ ऑर्डर कर दो",
+    "हाँ, ऑर्डर कर दो",
+    "कन्फर्म कर दो",
+  ]).has(normalizeConfirmation(message));
 }
 
 export function isDecline(
   message: string
 ): boolean {
-  return /^(?:no|no thanks|not now|don't order|do not order|nahi)[.!]?$/i
-    .test(message.trim());
+  return new Set([
+    "no",
+    "no thanks",
+    "no, thanks",
+    "not now",
+    "don't order",
+    "do not order",
+    "nahi",
+    "nahin",
+    "order mat karo",
+    "nahi karna",
+    "नहीं",
+    "नही",
+    "अभी नहीं",
+    "ऑर्डर मत करो",
+    "मत करो",
+  ]).has(normalizeConfirmation(message));
 }
+
 
 export function createPending(
   preview: OrderPreview
@@ -284,3 +316,4 @@ export async function processApproval(
     orderId: order.order_id,
   };
 }
+

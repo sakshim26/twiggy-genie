@@ -1,4 +1,8 @@
 ﻿import {
+  parseLocalizedDiscovery,
+  processLocalizedDiscovery,
+} from "./localized-discovery";
+import {
   parseDelegatedRestaurant,
   processRestaurantOrder,
 } from "./restaurant-order";
@@ -160,6 +164,21 @@ export async function runGenieTurn({
       }
     } else if (allergyRefusal !== null) {
       speak(allergyRefusal);
+    } else if (parseLocalizedDiscovery(message) !== null) {
+      executor = await createMcpExecutor(
+        baseUrl,
+        token,
+        emit
+      );
+
+      const request = parseLocalizedDiscovery(message)!;
+
+      speak(
+        await processLocalizedDiscovery(
+          request,
+          executor
+        )
+      );
     } else if (parseDelegatedRestaurant(message) !== null) {
       executor = await createMcpExecutor(
         baseUrl,
@@ -526,6 +545,7 @@ export async function runGenieTurn({
     });
   }
 }
+
 
 
 
