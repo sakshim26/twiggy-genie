@@ -10,6 +10,7 @@ import {
   ShoppingBag,
   Truck,
   Users,
+  Utensils,
   LogOut,
   RefreshCw,
   LoaderCircle,
@@ -32,6 +33,7 @@ import CartPanel from "./CartPanel";
 import ProfileFieldsForm from "./ProfileFieldsForm";
 import OrderHistory from "./OrderHistory";
 import GroupOrders from "./GroupOrders";
+import ExploreRestaurants from "./ExploreRestaurants";
 import type { OrderPreference } from "@/lib/frontend/types";
 
 interface Props {
@@ -50,7 +52,7 @@ export default function GenieWorkspace({
   const [pending, setPending] = useState<PendingPreview | null>(null);
   const [lastOrderId, setLastOrderId] = useState<string | null>(null);
 
-  const [view, setView] = useState<"chat" | "profile" | "orders" | "group">("chat");
+  const [view, setView] = useState<"chat" | "profile" | "orders" | "group" | "explore">("chat");
   const [draft, setDraft] = useState<ProfileFields>(user);
   const [usual, setUsual] = useState<OrderPreference | null>(null);
 
@@ -491,6 +493,16 @@ export default function GenieWorkspace({
 
             <button
               type="button"
+              className={view === "explore" ? "nav-button active" : "nav-button"}
+              aria-current={view === "explore" ? "page" : undefined}
+              disabled={busy || !ready}
+              onClick={() => setView("explore")}
+            >
+              <Utensils size={19} /> Explore restaurants
+            </button>
+
+            <button
+              type="button"
               className={view === "profile" ? "nav-button active" : "nav-button"}
               aria-current={view === "profile" ? "page" : undefined}
               disabled={busy}
@@ -589,6 +601,25 @@ export default function GenieWorkspace({
               if (!busy) setView("orders");
             }}
           />
+        ) : view === "explore" ? (
+          <ExploreRestaurants
+            key={`${user.id}:${user.profile_version}`}
+            user={user}
+            cart={cart}
+            disabled={!ready || busy}
+            onChangeCity={() => {
+              setDraft(user);
+              setSaved(false);
+              setView("profile");
+            }}
+            onAdd={dishId =>
+              void mutateCart({
+                operation: "add",
+                dish_id: dishId,
+                quantity: 1,
+              })
+            }
+          />
         ) : view === "orders" ? (
           <OrderHistory
             disabled={busy}
@@ -676,7 +707,3 @@ export default function GenieWorkspace({
     </main>
   );
 }
-
-
-
-

@@ -66,6 +66,8 @@ export interface Cart {
   constraints?: {
     max_total?: number;
     max_eta_minutes?: number;
+    diet?: Diet;
+    exclude_allergens?: string[];
   };
   default_budget: number;
   over_default_budget: boolean;

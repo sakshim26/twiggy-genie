@@ -347,3 +347,18 @@ These results apply to the selected 15 intents, not the complete
 
 Evidence: evaluations/polish-targeted.json
 
+
+## Explore Restaurants
+
+An optional manual discovery interface complements the default Genie chat.
+
+- Browse eligible restaurants in the current delivery city.
+- Search by restaurant, dish or cuisine.
+- Filter by maximum dish price and sort by price, rating or delivery ETA.
+- Browse menus with dietary and allergen information.
+- Add dishes directly to the existing validated cart.
+- Preserve active cart restrictions and mandatory order confirmation.
+
+This feature reuses the authenticated Commerce APIs and requires no
+additional LLM calls.
+

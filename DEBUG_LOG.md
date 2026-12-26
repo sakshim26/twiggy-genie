@@ -442,3 +442,14 @@ Status: Final full evaluation completed. Proceeding to submission preparation.
 - Both unavailable cases were independently verified against the dataset.
 - Zero constraint violations and zero LLM tokens in the targeted run.
 
+
+## December 26 - Explore Restaurants
+
+- Added city-aware restaurant browsing and filtered menu exploration.
+- Reused existing authenticated catalogue and cart APIs.
+- Preserved the default Genie chat experience.
+- Verified cart quantity updates and confirmation invalidation in the UI.
+- Verified city switching and updated dietary restriction display.
+- Passed 6 catalogue, 11 commerce and 15 MCP integration checks.
+- Production build passed.
+
