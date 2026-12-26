@@ -430,3 +430,15 @@ Report: evaluations/final-local.json
 The final evaluation is retained without removing unsuccessful cases or combining selected retests into the full-dataset result.
 
 Status: Final full evaluation completed. Proceeding to submission preparation.
+
+## December 26 - Deterministic discovery reliability improvements
+
+- Added conservative English discovery routing through authenticated MCP.
+- Added single-question clarification for vague food requests.
+- Preserved existing ordering, confirmation and multilingual routing.
+- Passed 39 discovery, multilingual, allergy and scoring checks.
+- TypeScript validation passed.
+- Targeted strict task success improved from 60% to 86.67%.
+- Both unavailable cases were independently verified against the dataset.
+- Zero constraint violations and zero LLM tokens in the targeted run.
+

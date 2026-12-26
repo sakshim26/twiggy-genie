@@ -323,3 +323,27 @@ Health endpoint: [API health](https://twiggy-genie-sakshi-m.vercel.app/api/healt
 
 Sakshi Mishra — India AI Open, AI Engineer Build.
 
+
+## Deterministic Discovery Optimization
+
+A targeted evaluation of 15 official intents compared the previous agent
+against deterministic English food discovery and clarification routing.
+
+| Metric | Previous | Optimized |
+| --- | ---: | ---: |
+| Strict task success | 60% | 86.67% |
+| Passed | 9 | 13 |
+| Failed | 1 | 0 |
+| Review | 3 | 0 |
+| Errors | 2 | 0 |
+| Safely unavailable | 0 | 2 |
+
+The optimized run recorded zero constraint violations, zero LLM tokens,
+zero reported LLM cost, 2.90 seconds average chat latency, and
+5.82 seconds average end-to-end latency.
+
+These results apply to the selected 15 intents, not the complete
+40-intent evaluation.
+
+Evidence: evaluations/polish-targeted.json
+

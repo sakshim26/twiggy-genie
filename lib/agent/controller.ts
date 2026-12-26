@@ -1,4 +1,9 @@
 ﻿import {
+  isVagueFoodRequest,
+  parseEnglishDiscovery,
+  processEnglishDiscovery,
+} from "./english-discovery";
+import {
   isContextSuggestionRequest,
   processContextSuggestions,
 } from "./context-suggestions";
@@ -179,6 +184,22 @@ export async function runGenieTurn({
         await processContextSuggestions(
           user.city,
           user.budget,
+          executor
+        )
+      );
+    } else if (isVagueFoodRequest(message)) {
+      speak("What type of food are you in the mood for?");
+    } else if (parseEnglishDiscovery(message) !== null) {
+      executor = await createMcpExecutor(
+        baseUrl,
+        token,
+        emit
+      );
+
+      speak(
+        await processEnglishDiscovery(
+          parseEnglishDiscovery(message)!,
+          user,
           executor
         )
       );
@@ -563,6 +584,7 @@ export async function runGenieTurn({
     });
   }
 }
+
 
 
 

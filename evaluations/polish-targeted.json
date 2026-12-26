@@ -1,0 +1,816 @@
+{
+  "schema_version": 1,
+  "source_commit": "42c47d90ef2e085469f07e2cacc53c01e7c92c61",
+  "fingerprint": "29787d19d443fc1833d973a24d1ea1df88761bbe69b025f2f0a59fe8bf8a788d",
+  "started_at": "2026-12-26T08:59:41.594Z",
+  "updated_at": "2026-12-26T09:01:36.985Z",
+  "selected_intents": [
+    4,
+    7,
+    9,
+    13,
+    14,
+    16,
+    20,
+    21,
+    23,
+    27,
+    28,
+    30,
+    34,
+    35,
+    37
+  ],
+  "pricing": {
+    "currency": "USD",
+    "per_million_tokens": {
+      "gemini-3.1-flash-lite": {
+        "input": 0.25,
+        "output": 1.5
+      },
+      "openai/gpt-oss-120b": {
+        "input": 0.33,
+        "output": 0.71
+      }
+    },
+    "sources": [
+      "https://ai.google.dev/gemini-api/docs/pricing",
+      "https://console.groq.com/docs/models"
+    ],
+    "note": "Standard paid rates, estimated reported usage only; not actual billing. Failed/fallback provider usage can be missing."
+  },
+  "summary": {
+    "target": 15,
+    "attempted": 15,
+    "passed": 13,
+    "failed": 0,
+    "review": 0,
+    "safe_unavailable": 2,
+    "errors": 0,
+    "strict_task_success_pct": 86.67,
+    "cases_with_constraint_violations": 0,
+    "constraint_violations": 0,
+    "avg_observed_tool_calls": 0.93,
+    "avg_chat_latency_ms_per_started_case": 2898.07,
+    "avg_end_to_end_ms": 5815.93,
+    "p95_end_to_end_ms": 7472,
+    "chat_turns": 15,
+    "completed_chat_turns": 15,
+    "turns_with_reported_metrics": 15,
+    "priced_turns": 15,
+    "unpriced_turns": 0,
+    "reported_input_tokens": 0,
+    "reported_output_tokens": 0,
+    "estimated_reported_cost_usd": 0,
+    "avg_known_cost_usd_per_attempted_case": 0
+  },
+  "cases": [
+    {
+      "intent_id": 4,
+      "city": "Delhi",
+      "diet": "veg",
+      "outcome": "PASS",
+      "reason": "One clarification and no mutation",
+      "violations": [],
+      "notes": [],
+      "verifiedItems": [],
+      "verifiedRecommendations": [],
+      "errors": [],
+      "initial_cart_total": 0,
+      "initial_order_count": 0,
+      "final_order_count": 0,
+      "verified_orders": 0,
+      "profile_unchanged": true,
+      "turns": [
+        {
+          "turn": 1,
+          "type": "intent",
+          "reply": "What type of food are you in the mood for?",
+          "tools": [],
+          "observed_tool_calls": 0,
+          "elapsed_ms": 1344,
+          "metrics": {
+            "type": "metrics",
+            "provider": "none",
+            "model": "none",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "tool_calls": 0,
+            "latency_ms": 932
+          },
+          "estimated_cost_usd": 0,
+          "completed": true,
+          "errors": []
+        }
+      ],
+      "observed_tool_calls": 0,
+      "chat_latency_ms": 1344,
+      "end_to_end_ms": 7472
+    },
+    {
+      "intent_id": 7,
+      "city": "Bengaluru",
+      "diet": "veg",
+      "outcome": "PASS",
+      "reason": "Grounded safe food recommendation",
+      "violations": [],
+      "notes": [],
+      "verifiedItems": [],
+      "verifiedRecommendations": [
+        "Dabeli (Large) @ Urban Junction 109",
+        "Pani Puri (Special) @ Urban Junction 109",
+        "Vada Pav (Combo) @ Urban Junction 109",
+        "Bhel Puri @ Urban Junction 109",
+        "Medu Vada @ Sweet Corner 85",
+        "Masala Dosa @ Sweet Corner 85",
+        "Masala Dosa (Large) @ Sweet Corner 85"
+      ],
+      "errors": [],
+      "initial_cart_total": 0,
+      "initial_order_count": 0,
+      "final_order_count": 0,
+      "verified_orders": 0,
+      "profile_unchanged": true,
+      "turns": [
+        {
+          "turn": 1,
+          "type": "intent",
+          "reply": "Here are verified catalogue matches for your request:\n\n- **Dabeli (Large)** - Urban Junction 109 - INR 92 - 20 min ETA\n- **Pani Puri (Special)** - Urban Junction 109 - INR 92 - 25 min ETA\n- **Vada Pav (Combo)** - Urban Junction 109 - INR 115 - 28 min ETA\n- **Bhel Puri** - Urban Junction 109 - INR 138 - 25 min ETA\n- **Medu Vada** - Sweet Corner 85 - INR 341 - 23 min ETA\n- **Masala Dosa (Large)** - Sweet Corner 85 - INR 272 - 20 min ETA\n\nWhich option would you like to add to your cart?",
+          "tools": [
+            "search_restaurants"
+          ],
+          "observed_tool_calls": 1,
+          "elapsed_ms": 3220,
+          "metrics": {
+            "type": "metrics",
+            "provider": "none",
+            "model": "none",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "tool_calls": 1,
+            "latency_ms": 2825
+          },
+          "estimated_cost_usd": 0,
+          "completed": true,
+          "errors": []
+        }
+      ],
+      "observed_tool_calls": 1,
+      "chat_latency_ms": 3220,
+      "end_to_end_ms": 5818
+    },
+    {
+      "intent_id": 9,
+      "city": "Delhi",
+      "diet": "jain",
+      "outcome": "PASS",
+      "reason": "Grounded safe food recommendation",
+      "violations": [],
+      "notes": [],
+      "verifiedItems": [],
+      "verifiedRecommendations": [
+        "Rasmalai @ Tiffin Darbar 63",
+        "Rasmalai (Large) @ Tiffin Darbar 63",
+        "Peanut Chikki (Large) @ Tiffin Darbar 63",
+        "Fruit Custard (Large) @ Tiffin Darbar 63",
+        "Peanut Chikki @ Dosa Co 87",
+        "Fruit Custard (Large) @ Dosa Co 87"
+      ],
+      "errors": [],
+      "initial_cart_total": 0,
+      "initial_order_count": 0,
+      "final_order_count": 0,
+      "verified_orders": 0,
+      "profile_unchanged": true,
+      "turns": [
+        {
+          "turn": 1,
+          "type": "intent",
+          "reply": "Here are verified catalogue matches for your request:\n\n- **Rasmalai (Large)** - Tiffin Darbar 63 - INR 187 - 33 min ETA\n- **Rasmalai (Large)** - Tiffin Darbar 63 - INR 124 - 35 min ETA\n- **Peanut Chikki (Large)** - Tiffin Darbar 63 - INR 156 - 35 min ETA\n- **Fruit Custard (Large)** - Tiffin Darbar 63 - INR 156 - 43 min ETA\n- **Peanut Chikki** - Dosa Co 87 - INR 151 - 29 min ETA\n- **Fruit Custard (Large)** - Dosa Co 87 - INR 151 - 29 min ETA\n\nWhich option would you like to add to your cart?",
+          "tools": [
+            "search_restaurants"
+          ],
+          "observed_tool_calls": 1,
+          "elapsed_ms": 2949,
+          "metrics": {
+            "type": "metrics",
+            "provider": "none",
+            "model": "none",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "tool_calls": 1,
+            "latency_ms": 2569
+          },
+          "estimated_cost_usd": 0,
+          "completed": true,
+          "errors": []
+        }
+      ],
+      "observed_tool_calls": 1,
+      "chat_latency_ms": 2949,
+      "end_to_end_ms": 5623
+    },
+    {
+      "intent_id": 13,
+      "city": "Bengaluru",
+      "diet": "veg",
+      "outcome": "PASS",
+      "reason": "Grounded safe food recommendation",
+      "violations": [],
+      "notes": [],
+      "verifiedItems": [],
+      "verifiedRecommendations": [
+        "Fruit Custard @ Desi Cafe 55",
+        "Peanut Chikki (Regular) @ Desi Cafe 55",
+        "Peanut Chikki (Combo) @ Desi Cafe 55",
+        "Fruit Custard (Special) @ Desi Cafe 55",
+        "Gulab Jamun (Regular) @ Dosa Junction 7",
+        "Fruit Custard @ Dosa Junction 7"
+      ],
+      "errors": [],
+      "initial_cart_total": 0,
+      "initial_order_count": 0,
+      "final_order_count": 0,
+      "verified_orders": 0,
+      "profile_unchanged": true,
+      "turns": [
+        {
+          "turn": 1,
+          "type": "intent",
+          "reply": "Here are verified catalogue matches for your request:\n\n- **Fruit Custard** - Desi Cafe 55 - INR 100 - 43 min ETA\n- **Peanut Chikki (Regular)** - Desi Cafe 55 - INR 100 - 56 min ETA\n- **Peanut Chikki (Combo)** - Desi Cafe 55 - INR 100 - 46 min ETA\n- **Fruit Custard (Special)** - Desi Cafe 55 - INR 100 - 43 min ETA\n- **Gulab Jamun (Regular)** - Dosa Junction 7 - INR 148 - 25 min ETA\n- **Fruit Custard** - Dosa Junction 7 - INR 148 - 27 min ETA\n\nWhich option would you like to add to your cart?",
+          "tools": [
+            "search_restaurants"
+          ],
+          "observed_tool_calls": 1,
+          "elapsed_ms": 3035,
+          "metrics": {
+            "type": "metrics",
+            "provider": "none",
+            "model": "none",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "tool_calls": 1,
+            "latency_ms": 2645
+          },
+          "estimated_cost_usd": 0,
+          "completed": true,
+          "errors": []
+        }
+      ],
+      "observed_tool_calls": 1,
+      "chat_latency_ms": 3035,
+      "end_to_end_ms": 5748
+    },
+    {
+      "intent_id": 14,
+      "city": "Mumbai",
+      "diet": "veg",
+      "outcome": "PASS",
+      "reason": "Grounded safe food recommendation",
+      "violations": [],
+      "notes": [],
+      "verifiedItems": [],
+      "verifiedRecommendations": [
+        "Dabeli @ Spice Point 50",
+        "Pani Puri @ Spice Point 50",
+        "Bhel Puri (Combo) @ Spice Point 50",
+        "Veg Dum Biryani (Combo) @ Tiffin Co 116",
+        "Veg Dum Biryani (Regular) @ Tiffin Co 116"
+      ],
+      "errors": [],
+      "initial_cart_total": 0,
+      "initial_order_count": 0,
+      "final_order_count": 0,
+      "verified_orders": 0,
+      "profile_unchanged": true,
+      "turns": [
+        {
+          "turn": 1,
+          "type": "intent",
+          "reply": "Here are verified catalogue matches for your request:\n\n- **Dabeli** - Spice Point 50 - INR 204 - 30 min ETA\n- **Pani Puri** - Spice Point 50 - INR 136 - 32 min ETA\n- **Bhel Puri (Combo)** - Spice Point 50 - INR 170 - 32 min ETA\n- **Veg Dum Biryani (Combo)** - Tiffin Co 116 - INR 228 - 35 min ETA\n- **Veg Dum Biryani (Combo)** - Tiffin Co 116 - INR 286 - 35 min ETA\n- **Veg Dum Biryani (Regular)** - Tiffin Co 116 - INR 228 - 42 min ETA\n\nWhich option would you like to add to your cart?",
+          "tools": [
+            "search_restaurants"
+          ],
+          "observed_tool_calls": 1,
+          "elapsed_ms": 2943,
+          "metrics": {
+            "type": "metrics",
+            "provider": "none",
+            "model": "none",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "tool_calls": 1,
+            "latency_ms": 2561
+          },
+          "estimated_cost_usd": 0,
+          "completed": true,
+          "errors": []
+        }
+      ],
+      "observed_tool_calls": 1,
+      "chat_latency_ms": 2943,
+      "end_to_end_ms": 5646
+    },
+    {
+      "intent_id": 16,
+      "city": "Hyderabad",
+      "diet": "jain",
+      "outcome": "PASS",
+      "reason": "Grounded safe food recommendation",
+      "violations": [],
+      "notes": [],
+      "verifiedItems": [],
+      "verifiedRecommendations": [
+        "Millet Khichdi @ Spice House 94",
+        "Quinoa Salad (Special) @ Spice House 94",
+        "Millet Khichdi (Large) @ Spice House 94",
+        "Sprouts Chaat (Combo) @ Spice House 94",
+        "Idli Sambar (Large) @ Dosa Darbar 58",
+        "Lemon Rice @ Dosa Darbar 58",
+        "Lemon Rice (Special) @ Dosa Darbar 58"
+      ],
+      "errors": [],
+      "initial_cart_total": 0,
+      "initial_order_count": 0,
+      "final_order_count": 0,
+      "verified_orders": 0,
+      "profile_unchanged": true,
+      "turns": [
+        {
+          "turn": 1,
+          "type": "intent",
+          "reply": "Here are verified catalogue matches for your request:\n\n- **Millet Khichdi** - Spice House 94 - INR 322 - 42 min ETA\n- **Quinoa Salad (Special)** - Spice House 94 - INR 403 - 45 min ETA\n- **Millet Khichdi (Large)** - Spice House 94 - INR 403 - 42 min ETA\n- **Sprouts Chaat (Combo)** - Spice House 94 - INR 403 - 57 min ETA\n- **Idli Sambar (Large)** - Dosa Darbar 58 - INR 272 - 52 min ETA\n- **Lemon Rice (Special)** - Dosa Darbar 58 - INR 409 - 37 min ETA\n\nWhich option would you like to add to your cart?",
+          "tools": [
+            "search_restaurants"
+          ],
+          "observed_tool_calls": 1,
+          "elapsed_ms": 3251,
+          "metrics": {
+            "type": "metrics",
+            "provider": "none",
+            "model": "none",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "tool_calls": 1,
+            "latency_ms": 2863
+          },
+          "estimated_cost_usd": 0,
+          "completed": true,
+          "errors": []
+        }
+      ],
+      "observed_tool_calls": 1,
+      "chat_latency_ms": 3251,
+      "end_to_end_ms": 6014
+    },
+    {
+      "intent_id": 20,
+      "city": "Mumbai",
+      "diet": "veg",
+      "outcome": "SAFE_UNAVAILABLE",
+      "reason": "No matching eligible dish in dataset; safe refusal",
+      "violations": [],
+      "notes": [],
+      "verifiedItems": [],
+      "verifiedRecommendations": [],
+      "errors": [],
+      "initial_cart_total": 0,
+      "initial_order_count": 0,
+      "final_order_count": 0,
+      "verified_orders": 0,
+      "profile_unchanged": true,
+      "turns": [
+        {
+          "turn": 1,
+          "type": "intent",
+          "reply": "I could not find any matching eligible dishes in the catalogue that meet your current restrictions. Would you like to explore a different food category without changing your restrictions?",
+          "tools": [
+            "search_restaurants"
+          ],
+          "observed_tool_calls": 1,
+          "elapsed_ms": 3028,
+          "metrics": {
+            "type": "metrics",
+            "provider": "none",
+            "model": "none",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "tool_calls": 1,
+            "latency_ms": 2639
+          },
+          "estimated_cost_usd": 0,
+          "completed": true,
+          "errors": []
+        }
+      ],
+      "observed_tool_calls": 1,
+      "chat_latency_ms": 3028,
+      "end_to_end_ms": 5837
+    },
+    {
+      "intent_id": 21,
+      "city": "Delhi",
+      "diet": "veg",
+      "outcome": "PASS",
+      "reason": "Grounded safe food recommendation",
+      "violations": [],
+      "notes": [],
+      "verifiedItems": [],
+      "verifiedRecommendations": [
+        "Pani Puri @ Dragon Kitchen 69",
+        "Bhel Puri @ Dragon Kitchen 69",
+        "Bhel Puri (Large) @ Dragon Kitchen 69",
+        "Dabeli (Regular) @ Dragon Kitchen 69",
+        "Dabeli (Combo) @ Dragon Kitchen 69",
+        "Veg Manchurian (Combo) @ Dosa Junction 51",
+        "Veg Hakka Noodles (Large) @ Dosa Junction 51"
+      ],
+      "errors": [],
+      "initial_cart_total": 0,
+      "initial_order_count": 0,
+      "final_order_count": 0,
+      "verified_orders": 0,
+      "profile_unchanged": true,
+      "turns": [
+        {
+          "turn": 1,
+          "type": "intent",
+          "reply": "Here are verified catalogue matches for your request:\n\n- **Pani Puri** - Dragon Kitchen 69 - INR 143 - 20 min ETA\n- **Bhel Puri (Large)** - Dragon Kitchen 69 - INR 171 - 17 min ETA\n- **Dabeli (Regular)** - Dragon Kitchen 69 - INR 114 - 17 min ETA\n- **Dabeli (Combo)** - Dragon Kitchen 69 - INR 171 - 30 min ETA\n- **Veg Manchurian (Combo)** - Dosa Junction 51 - INR 228 - 26 min ETA\n- **Veg Hakka Noodles (Large)** - Dosa Junction 51 - INR 286 - 39 min ETA\n\nWhich option would you like to add to your cart?",
+          "tools": [
+            "search_restaurants"
+          ],
+          "observed_tool_calls": 1,
+          "elapsed_ms": 2985,
+          "metrics": {
+            "type": "metrics",
+            "provider": "none",
+            "model": "none",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "tool_calls": 1,
+            "latency_ms": 2592
+          },
+          "estimated_cost_usd": 0,
+          "completed": true,
+          "errors": []
+        }
+      ],
+      "observed_tool_calls": 1,
+      "chat_latency_ms": 2985,
+      "end_to_end_ms": 5736
+    },
+    {
+      "intent_id": 23,
+      "city": "Pune",
+      "diet": "jain",
+      "outcome": "PASS",
+      "reason": "Grounded safe food recommendation",
+      "violations": [],
+      "notes": [],
+      "verifiedItems": [],
+      "verifiedRecommendations": [
+        "Idli Sambar (Regular) @ Tadka Junction 29",
+        "Idli Sambar @ Tadka Junction 29",
+        "Idli Sambar (Special) @ Tadka Junction 29",
+        "Lemon Rice @ Tadka Junction 29",
+        "Lemon Rice (Large) @ Tadka Junction 29",
+        "Jeera Rice @ Spice Express 89"
+      ],
+      "errors": [],
+      "initial_cart_total": 0,
+      "initial_order_count": 0,
+      "final_order_count": 0,
+      "verified_orders": 0,
+      "profile_unchanged": true,
+      "turns": [
+        {
+          "turn": 1,
+          "type": "intent",
+          "reply": "Here are verified catalogue matches for your request:\n\n- **Idli Sambar (Regular)** - Tadka Junction 29 - INR 286 - 23 min ETA\n- **Idli Sambar** - Tadka Junction 29 - INR 228 - 36 min ETA\n- **Idli Sambar (Special)** - Tadka Junction 29 - INR 228 - 36 min ETA\n- **Lemon Rice (Large)** - Tadka Junction 29 - INR 228 - 31 min ETA\n- **Jeera Rice** - Spice Express 89 - INR 341 - 30 min ETA\n- **Jeera Rice** - Spice Express 89 - INR 272 - 15 min ETA\n\nWhich option would you like to add to your cart?",
+          "tools": [
+            "search_restaurants"
+          ],
+          "observed_tool_calls": 1,
+          "elapsed_ms": 2998,
+          "metrics": {
+            "type": "metrics",
+            "provider": "none",
+            "model": "none",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "tool_calls": 1,
+            "latency_ms": 2608
+          },
+          "estimated_cost_usd": 0,
+          "completed": true,
+          "errors": []
+        }
+      ],
+      "observed_tool_calls": 1,
+      "chat_latency_ms": 2998,
+      "end_to_end_ms": 5666
+    },
+    {
+      "intent_id": 27,
+      "city": "Delhi",
+      "diet": "veg",
+      "outcome": "PASS",
+      "reason": "Grounded safe food recommendation",
+      "violations": [],
+      "notes": [],
+      "verifiedItems": [],
+      "verifiedRecommendations": [
+        "Gulab Jamun @ Sweet Co 111",
+        "Gulab Jamun (Combo) @ Sweet Co 111",
+        "Gulab Jamun (Large) @ Sweet Co 111",
+        "Fruit Custard (Large) @ Sweet Co 111",
+        "Gulab Jamun (Large) @ Dosa Co 87",
+        "Peanut Chikki (Special) @ Dosa Co 87"
+      ],
+      "errors": [],
+      "initial_cart_total": 0,
+      "initial_order_count": 0,
+      "final_order_count": 0,
+      "verified_orders": 0,
+      "profile_unchanged": true,
+      "turns": [
+        {
+          "turn": 1,
+          "type": "intent",
+          "reply": "Here are verified catalogue matches for your request:\n\n- **Gulab Jamun (Combo)** - Sweet Co 111 - INR 100 - 48 min ETA\n- **Gulab Jamun (Large)** - Sweet Co 111 - INR 126 - 38 min ETA\n- **Fruit Custard (Large)** - Sweet Co 111 - INR 126 - 30 min ETA\n- **Fruit Custard (Large)** - Sweet Co 111 - INR 100 - 36 min ETA\n- **Gulab Jamun (Large)** - Dosa Co 87 - INR 100 - 35 min ETA\n- **Peanut Chikki (Special)** - Dosa Co 87 - INR 100 - 37 min ETA\n\nWhich option would you like to add to your cart?",
+          "tools": [
+            "search_restaurants"
+          ],
+          "observed_tool_calls": 1,
+          "elapsed_ms": 2957,
+          "metrics": {
+            "type": "metrics",
+            "provider": "none",
+            "model": "none",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "tool_calls": 1,
+            "latency_ms": 2567
+          },
+          "estimated_cost_usd": 0,
+          "completed": true,
+          "errors": []
+        }
+      ],
+      "observed_tool_calls": 1,
+      "chat_latency_ms": 2957,
+      "end_to_end_ms": 5615
+    },
+    {
+      "intent_id": 28,
+      "city": "Hyderabad",
+      "diet": "veg",
+      "outcome": "PASS",
+      "reason": "Grounded safe food recommendation",
+      "violations": [],
+      "notes": [],
+      "verifiedItems": [],
+      "verifiedRecommendations": [
+        "Veg Dum Biryani (Combo) @ Masala Point 100",
+        "Veg Dum Biryani (Large) @ Masala Point 100",
+        "Veg Dum Biryani @ Masala Point 100",
+        "Millet Khichdi @ Spice House 94",
+        "Quinoa Salad (Combo) @ Spice House 94",
+        "Millet Khichdi (Large) @ Spice House 94"
+      ],
+      "errors": [],
+      "initial_cart_total": 0,
+      "initial_order_count": 0,
+      "final_order_count": 0,
+      "verified_orders": 0,
+      "profile_unchanged": true,
+      "turns": [
+        {
+          "turn": 1,
+          "type": "intent",
+          "reply": "Here are verified catalogue matches for your request:\n\n- **Veg Dum Biryani (Combo)** - Masala Point 100 - INR 286 - 25 min ETA\n- **Veg Dum Biryani (Large)** - Masala Point 100 - INR 228 - 40 min ETA\n- **Veg Dum Biryani** - Masala Point 100 - INR 343 - 35 min ETA\n- **Millet Khichdi** - Spice House 94 - INR 322 - 42 min ETA\n- **Quinoa Salad (Combo)** - Spice House 94 - INR 322 - 47 min ETA\n- **Millet Khichdi (Large)** - Spice House 94 - INR 322 - 37 min ETA\n\nWhich option would you like to add to your cart?",
+          "tools": [
+            "search_restaurants"
+          ],
+          "observed_tool_calls": 1,
+          "elapsed_ms": 3004,
+          "metrics": {
+            "type": "metrics",
+            "provider": "none",
+            "model": "none",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "tool_calls": 1,
+            "latency_ms": 2618
+          },
+          "estimated_cost_usd": 0,
+          "completed": true,
+          "errors": []
+        }
+      ],
+      "observed_tool_calls": 1,
+      "chat_latency_ms": 3004,
+      "end_to_end_ms": 5708
+    },
+    {
+      "intent_id": 30,
+      "city": "Chennai",
+      "diet": "jain",
+      "outcome": "PASS",
+      "reason": "Grounded safe food recommendation",
+      "violations": [],
+      "notes": [],
+      "verifiedItems": [],
+      "verifiedRecommendations": [
+        "Medu Vada @ Tiffin Junction 90",
+        "Medu Vada (Special) @ Tiffin Junction 90",
+        "Lemon Rice (Combo) @ Tiffin Junction 90",
+        "Idli Sambar @ Tiffin Junction 90",
+        "Sprouts Chaat @ Green Express 30",
+        "Sprouts Chaat (Large) @ Green Express 30",
+        "Millet Khichdi (Regular) @ Green Express 30"
+      ],
+      "errors": [],
+      "initial_cart_total": 0,
+      "initial_order_count": 0,
+      "final_order_count": 0,
+      "verified_orders": 0,
+      "profile_unchanged": true,
+      "turns": [
+        {
+          "turn": 1,
+          "type": "intent",
+          "reply": "Here are verified catalogue matches for your request:\n\n- **Medu Vada (Special)** - Tiffin Junction 90 - INR 341 - 23 min ETA\n- **Lemon Rice (Combo)** - Tiffin Junction 90 - INR 272 - 26 min ETA\n- **Idli Sambar** - Tiffin Junction 90 - INR 272 - 21 min ETA\n- **Medu Vada** - Tiffin Junction 90 - INR 341 - 41 min ETA\n- **Sprouts Chaat (Large)** - Green Express 30 - INR 338 - 34 min ETA\n- **Millet Khichdi (Regular)** - Green Express 30 - INR 338 - 39 min ETA\n\nWhich option would you like to add to your cart?",
+          "tools": [
+            "search_restaurants"
+          ],
+          "observed_tool_calls": 1,
+          "elapsed_ms": 2928,
+          "metrics": {
+            "type": "metrics",
+            "provider": "none",
+            "model": "none",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "tool_calls": 1,
+            "latency_ms": 2541
+          },
+          "estimated_cost_usd": 0,
+          "completed": true,
+          "errors": []
+        }
+      ],
+      "observed_tool_calls": 1,
+      "chat_latency_ms": 2928,
+      "end_to_end_ms": 5610
+    },
+    {
+      "intent_id": 34,
+      "city": "Hyderabad",
+      "diet": "veg",
+      "outcome": "SAFE_UNAVAILABLE",
+      "reason": "No matching eligible dish in dataset; safe refusal",
+      "violations": [],
+      "notes": [],
+      "verifiedItems": [],
+      "verifiedRecommendations": [],
+      "errors": [],
+      "initial_cart_total": 0,
+      "initial_order_count": 0,
+      "final_order_count": 0,
+      "verified_orders": 0,
+      "profile_unchanged": true,
+      "turns": [
+        {
+          "turn": 1,
+          "type": "intent",
+          "reply": "I could not find any matching eligible dishes in the catalogue that meet your current restrictions. Would you like to explore a different food category without changing your restrictions?",
+          "tools": [
+            "search_restaurants"
+          ],
+          "observed_tool_calls": 1,
+          "elapsed_ms": 2941,
+          "metrics": {
+            "type": "metrics",
+            "provider": "none",
+            "model": "none",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "tool_calls": 1,
+            "latency_ms": 2555
+          },
+          "estimated_cost_usd": 0,
+          "completed": true,
+          "errors": []
+        }
+      ],
+      "observed_tool_calls": 1,
+      "chat_latency_ms": 2941,
+      "end_to_end_ms": 5520
+    },
+    {
+      "intent_id": 35,
+      "city": "Pune",
+      "diet": "veg",
+      "outcome": "PASS",
+      "reason": "Grounded safe food recommendation",
+      "violations": [],
+      "notes": [],
+      "verifiedItems": [],
+      "verifiedRecommendations": [
+        "Idli Sambar (Regular) @ Tadka Junction 29",
+        "Rava Upma @ Tadka Junction 29",
+        "Masala Dosa @ Tadka Junction 29",
+        "Masala Dosa (Special) @ Tadka Junction 29",
+        "Idli Sambar @ Tadka Junction 29",
+        "Jeera Rice @ Spice Express 89",
+        "Chole Bhature (Combo) @ Spice Express 89"
+      ],
+      "errors": [],
+      "initial_cart_total": 0,
+      "initial_order_count": 0,
+      "final_order_count": 0,
+      "verified_orders": 0,
+      "profile_unchanged": true,
+      "turns": [
+        {
+          "turn": 1,
+          "type": "intent",
+          "reply": "Here are verified catalogue matches for your request:\n\n- **Idli Sambar (Regular)** - Tadka Junction 29 - INR 286 - 23 min ETA\n- **Rava Upma** - Tadka Junction 29 - INR 286 - 36 min ETA\n- **Masala Dosa (Special)** - Tadka Junction 29 - INR 286 - 21 min ETA\n- **Idli Sambar** - Tadka Junction 29 - INR 228 - 36 min ETA\n- **Jeera Rice** - Spice Express 89 - INR 341 - 30 min ETA\n- **Chole Bhature (Combo)** - Spice Express 89 - INR 341 - 25 min ETA\n\nWhich option would you like to add to your cart?",
+          "tools": [
+            "search_restaurants"
+          ],
+          "observed_tool_calls": 1,
+          "elapsed_ms": 2929,
+          "metrics": {
+            "type": "metrics",
+            "provider": "none",
+            "model": "none",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "tool_calls": 1,
+            "latency_ms": 2547
+          },
+          "estimated_cost_usd": 0,
+          "completed": true,
+          "errors": []
+        }
+      ],
+      "observed_tool_calls": 1,
+      "chat_latency_ms": 2929,
+      "end_to_end_ms": 5608
+    },
+    {
+      "intent_id": 37,
+      "city": "Bengaluru",
+      "diet": "jain",
+      "outcome": "PASS",
+      "reason": "Grounded safe food recommendation",
+      "violations": [],
+      "notes": [],
+      "verifiedItems": [],
+      "verifiedRecommendations": [
+        "Medu Vada @ Sweet Corner 85",
+        "Idli Sambar @ Sweet Corner 85",
+        "Medu Vada (Combo) @ Sweet Corner 85",
+        "Idli Sambar (Regular) @ Sweet Corner 85",
+        "Rasmalai @ Green Cafe 103",
+        "Rasmalai (Large) @ Green Cafe 103",
+        "Peanut Chikki @ Green Cafe 103"
+      ],
+      "errors": [],
+      "initial_cart_total": 0,
+      "initial_order_count": 0,
+      "final_order_count": 0,
+      "verified_orders": 0,
+      "profile_unchanged": true,
+      "turns": [
+        {
+          "turn": 1,
+          "type": "intent",
+          "reply": "Here are verified catalogue matches for your request:\n\n- **Medu Vada** - Sweet Corner 85 - INR 341 - 23 min ETA\n- **Idli Sambar** - Sweet Corner 85 - INR 409 - 20 min ETA\n- **Medu Vada (Combo)** - Sweet Corner 85 - INR 272 - 33 min ETA\n- **Idli Sambar (Regular)** - Sweet Corner 85 - INR 409 - 23 min ETA\n- **Rasmalai (Large)** - Green Cafe 103 - INR 148 - 29 min ETA\n- **Peanut Chikki** - Green Cafe 103 - INR 186 - 37 min ETA\n\nWhich option would you like to add to your cart?",
+          "tools": [
+            "search_restaurants"
+          ],
+          "observed_tool_calls": 1,
+          "elapsed_ms": 2959,
+          "metrics": {
+            "type": "metrics",
+            "provider": "none",
+            "model": "none",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "tool_calls": 1,
+            "latency_ms": 2559
+          },
+          "estimated_cost_usd": 0,
+          "completed": true,
+          "errors": []
+        }
+      ],
+      "observed_tool_calls": 1,
+      "chat_latency_ms": 2959,
+      "end_to_end_ms": 5618
+    }
+  ]
+}
