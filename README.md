@@ -362,3 +362,46 @@ An optional manual discovery interface complements the default Genie chat.
 This feature reuses the authenticated Commerce APIs and requires no
 additional LLM calls.
 
+
+## Latest Full Evaluation - December 26
+
+The full 40-intent evaluation at commit 2c14eed produced:
+
+| Metric | Result |
+| --- | ---: |
+| Attempted | 40 |
+| Passed | 34 |
+| Safely unavailable | 6 |
+| Failed | 0 |
+| Review | 0 |
+| Runtime errors | 0 |
+| Strict task success | 85% |
+| Observed constraint violations | 0 |
+| Average chat latency | 8.18 s |
+| Average end-to-end latency | 11.23 s |
+| P95 end-to-end latency | 36.22 s |
+| Estimated reported LLM cost | $0.03141906 |
+
+Compared with the original 40-intent baseline:
+- Strict task success improved from 62.5% to 85%.
+- Average end-to-end latency decreased by approximately 58%.
+- Estimated reported LLM cost decreased by approximately 52.5%.
+
+Evidence: evaluations/submission-final.json
+
+### Subsequent cuisine allergy safety improvement
+
+Manual review identified undesirable LLM wording in an otherwise
+passing allergy refusal. Deterministic cuisine discovery was extended
+to preserve explicit allergen restrictions.
+
+All five affected official intents passed a subsequent targeted retest,
+with zero constraint violations, zero LLM tokens, and zero reported
+LLM cost.
+
+Evidence: evaluations/cuisine-safety-retest.json
+
+The 85% result represents the complete pre-patch evaluation. The
+subsequent safety improvement was validated separately through
+focused regression tests and the five-intent retest.
+

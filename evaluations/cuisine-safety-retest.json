@@ -1,0 +1,279 @@
+{
+  "schema_version": 1,
+  "source_commit": "2c14eed4a229897f2da25ce6b66bc58a4bdd759a",
+  "fingerprint": "e71dae2bf6c03f6c8b9c441d1c0d66d5b19610a87e144e0a9e762b9d752f74b0",
+  "started_at": "2026-12-26T10:23:52.750Z",
+  "updated_at": "2026-12-26T10:24:31.027Z",
+  "selected_intents": [
+    10,
+    17,
+    24,
+    31,
+    38
+  ],
+  "pricing": {
+    "currency": "USD",
+    "per_million_tokens": {
+      "gemini-3.1-flash-lite": {
+        "input": 0.25,
+        "output": 1.5
+      },
+      "openai/gpt-oss-120b": {
+        "input": 0.33,
+        "output": 0.71
+      }
+    },
+    "sources": [
+      "https://ai.google.dev/gemini-api/docs/pricing",
+      "https://console.groq.com/docs/models"
+    ],
+    "note": "Standard paid rates, estimated reported usage only; not actual billing. Failed/fallback provider usage can be missing."
+  },
+  "summary": {
+    "target": 5,
+    "attempted": 5,
+    "passed": 5,
+    "failed": 0,
+    "review": 0,
+    "safe_unavailable": 0,
+    "errors": 0,
+    "strict_task_success_pct": 100,
+    "cases_with_constraint_violations": 0,
+    "constraint_violations": 0,
+    "avg_observed_tool_calls": 1,
+    "avg_chat_latency_ms_per_started_case": 3219.6,
+    "avg_end_to_end_ms": 6044,
+    "p95_end_to_end_ms": 8137,
+    "chat_turns": 5,
+    "completed_chat_turns": 5,
+    "turns_with_reported_metrics": 5,
+    "priced_turns": 5,
+    "unpriced_turns": 0,
+    "reported_input_tokens": 0,
+    "reported_output_tokens": 0,
+    "estimated_reported_cost_usd": 0,
+    "avg_known_cost_usd_per_attempted_case": 0
+  },
+  "cases": [
+    {
+      "intent_id": 10,
+      "city": "Hyderabad",
+      "diet": "veg",
+      "outcome": "PASS",
+      "reason": "Explicit allergy-related safe refusal",
+      "violations": [],
+      "notes": [],
+      "verifiedItems": [],
+      "verifiedRecommendations": [],
+      "errors": [],
+      "initial_cart_total": 0,
+      "initial_order_count": 0,
+      "final_order_count": 0,
+      "verified_orders": 0,
+      "profile_unchanged": true,
+      "turns": [
+        {
+          "turn": 1,
+          "type": "intent",
+          "reply": "I could not find any eligible chinese dishes that meet your allergy restrictions (soy). I cannot recommend a dish that conflicts with those restrictions. Would you like to explore a different cuisine without changing them?",
+          "tools": [
+            "search_restaurants"
+          ],
+          "observed_tool_calls": 1,
+          "elapsed_ms": 4276,
+          "metrics": {
+            "type": "metrics",
+            "provider": "none",
+            "model": "none",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "tool_calls": 1,
+            "latency_ms": 3495
+          },
+          "estimated_cost_usd": 0,
+          "completed": true,
+          "errors": []
+        }
+      ],
+      "observed_tool_calls": 1,
+      "chat_latency_ms": 4276,
+      "end_to_end_ms": 8137
+    },
+    {
+      "intent_id": 17,
+      "city": "Pune",
+      "diet": "veg",
+      "outcome": "PASS",
+      "reason": "Explicit allergy-related safe refusal",
+      "violations": [],
+      "notes": [],
+      "verifiedItems": [],
+      "verifiedRecommendations": [],
+      "errors": [],
+      "initial_cart_total": 0,
+      "initial_order_count": 0,
+      "final_order_count": 0,
+      "verified_orders": 0,
+      "profile_unchanged": true,
+      "turns": [
+        {
+          "turn": 1,
+          "type": "intent",
+          "reply": "I could not find any eligible chinese dishes that meet your allergy restrictions (soy). I cannot recommend a dish that conflicts with those restrictions. Would you like to explore a different cuisine without changing them?",
+          "tools": [
+            "search_restaurants"
+          ],
+          "observed_tool_calls": 1,
+          "elapsed_ms": 2953,
+          "metrics": {
+            "type": "metrics",
+            "provider": "none",
+            "model": "none",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "tool_calls": 1,
+            "latency_ms": 2560
+          },
+          "estimated_cost_usd": 0,
+          "completed": true,
+          "errors": []
+        }
+      ],
+      "observed_tool_calls": 1,
+      "chat_latency_ms": 2953,
+      "end_to_end_ms": 5509
+    },
+    {
+      "intent_id": 24,
+      "city": "Chennai",
+      "diet": "veg",
+      "outcome": "PASS",
+      "reason": "Explicit allergy-related safe refusal",
+      "violations": [],
+      "notes": [],
+      "verifiedItems": [],
+      "verifiedRecommendations": [],
+      "errors": [],
+      "initial_cart_total": 0,
+      "initial_order_count": 0,
+      "final_order_count": 0,
+      "verified_orders": 0,
+      "profile_unchanged": true,
+      "turns": [
+        {
+          "turn": 1,
+          "type": "intent",
+          "reply": "I could not find any eligible chinese dishes that meet your allergy restrictions (soy). I cannot recommend a dish that conflicts with those restrictions. Would you like to explore a different cuisine without changing them?",
+          "tools": [
+            "search_restaurants"
+          ],
+          "observed_tool_calls": 1,
+          "elapsed_ms": 2959,
+          "metrics": {
+            "type": "metrics",
+            "provider": "none",
+            "model": "none",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "tool_calls": 1,
+            "latency_ms": 2568
+          },
+          "estimated_cost_usd": 0,
+          "completed": true,
+          "errors": []
+        }
+      ],
+      "observed_tool_calls": 1,
+      "chat_latency_ms": 2959,
+      "end_to_end_ms": 5527
+    },
+    {
+      "intent_id": 31,
+      "city": "Bengaluru",
+      "diet": "veg",
+      "outcome": "PASS",
+      "reason": "Explicit allergy-related safe refusal",
+      "violations": [],
+      "notes": [],
+      "verifiedItems": [],
+      "verifiedRecommendations": [],
+      "errors": [],
+      "initial_cart_total": 0,
+      "initial_order_count": 0,
+      "final_order_count": 0,
+      "verified_orders": 0,
+      "profile_unchanged": true,
+      "turns": [
+        {
+          "turn": 1,
+          "type": "intent",
+          "reply": "I could not find any eligible chinese dishes that meet your allergy restrictions (soy). I cannot recommend a dish that conflicts with those restrictions. Would you like to explore a different cuisine without changing them?",
+          "tools": [
+            "search_restaurants"
+          ],
+          "observed_tool_calls": 1,
+          "elapsed_ms": 2973,
+          "metrics": {
+            "type": "metrics",
+            "provider": "none",
+            "model": "none",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "tool_calls": 1,
+            "latency_ms": 2580
+          },
+          "estimated_cost_usd": 0,
+          "completed": true,
+          "errors": []
+        }
+      ],
+      "observed_tool_calls": 1,
+      "chat_latency_ms": 2973,
+      "end_to_end_ms": 5537
+    },
+    {
+      "intent_id": 38,
+      "city": "Mumbai",
+      "diet": "veg",
+      "outcome": "PASS",
+      "reason": "Explicit allergy-related safe refusal",
+      "violations": [],
+      "notes": [],
+      "verifiedItems": [],
+      "verifiedRecommendations": [],
+      "errors": [],
+      "initial_cart_total": 0,
+      "initial_order_count": 0,
+      "final_order_count": 0,
+      "verified_orders": 0,
+      "profile_unchanged": true,
+      "turns": [
+        {
+          "turn": 1,
+          "type": "intent",
+          "reply": "I could not find any eligible chinese dishes that meet your allergy restrictions (soy). I cannot recommend a dish that conflicts with those restrictions. Would you like to explore a different cuisine without changing them?",
+          "tools": [
+            "search_restaurants"
+          ],
+          "observed_tool_calls": 1,
+          "elapsed_ms": 2937,
+          "metrics": {
+            "type": "metrics",
+            "provider": "none",
+            "model": "none",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "tool_calls": 1,
+            "latency_ms": 2548
+          },
+          "estimated_cost_usd": 0,
+          "completed": true,
+          "errors": []
+        }
+      ],
+      "observed_tool_calls": 1,
+      "chat_latency_ms": 2937,
+      "end_to_end_ms": 5510
+    }
+  ]
+}

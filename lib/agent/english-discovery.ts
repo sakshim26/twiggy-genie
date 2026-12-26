@@ -36,6 +36,18 @@ export function parseEnglishDiscovery(
   if (dessert && meal) return null;
 
   const constraints = extractRequestConstraints(text);
+
+  // Recognize simple cuisine discovery with explicit
+  // allergen restrictions, without intercepting named dishes.
+  const cuisinePattern =
+    /\b(?:chinese|north indian|south indian|italian|continental|asian|punjabi)\b/g;
+
+  const cuisines = [...text.matchAll(cuisinePattern)];
+  const cuisine = cuisines[0]?.[0];
+
+  if (cuisines.length > 1 || (dessert && cuisine)) return null;
+
+  if (cuisine && !constraints.exclude_allergens?.length) return null;
   const spicy = /\bspicy\b/.test(text);
   const mild = /\bmild\b/.test(text);
 
@@ -83,6 +95,7 @@ export function parseEnglishDiscovery(
 
   const remaining = withoutEta
     .replace(budgetPattern, " ")
+    .replace(cuisinePattern, " ")
     .replace(new RegExp(
       "\\b(?:no|without|avoid|exclude|allergic to|allergy to|free of)\\s+(?:" +
       allergens + ")\\b", "g"
@@ -106,7 +119,11 @@ export function parseEnglishDiscovery(
     category: dessert ? "dessert" : "food",
     filters: {
       ...constraints,
-      ...(dessert ? { cuisine: "dessert" } : {}),
+      ...(dessert
+        ? { cuisine: "dessert" }
+        : cuisine
+          ? { cuisine }
+          : {}),
       min_spice: spicy ? 3 : undefined,
       max_spice: mild ? 2 : undefined,
       limit: 8,
@@ -174,8 +191,10 @@ export async function processEnglishDiscovery(
       restaurant.is_open &&
       restaurant.city === user.city &&
       (
-        request.category !== "dessert" ||
-        restaurant.cuisine.toLowerCase().includes("dessert")
+        !filters.cuisine ||
+        restaurant.cuisine.toLowerCase().includes(
+          filters.cuisine.toLowerCase()
+        )
       )
     )
     .flatMap(restaurant =>
@@ -217,6 +236,15 @@ export async function processEnglishDiscovery(
     .slice(0, 6);
 
   if (!options.length) {
+    if (filters.cuisine && request.category !== "dessert" && excluded.size) {
+      return (
+        `I could not find any eligible ${filters.cuisine} dishes ` +
+        `that meet your allergy restrictions (${[...excluded].join(", ")}). ` +
+        "I cannot recommend a dish that conflicts with those restrictions. " +
+        "Would you like to explore a different cuisine without changing them?"
+      );
+    }
+
     return (
       "I could not find any matching eligible dishes in the catalogue " +
       "that meet your current restrictions. " +

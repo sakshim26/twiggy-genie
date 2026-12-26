@@ -453,3 +453,18 @@ Status: Final full evaluation completed. Proceeding to submission preparation.
 - Passed 6 catalogue, 11 commerce and 15 MCP integration checks.
 - Production build passed.
 
+
+## December 26 - Final evaluation and cuisine safety review
+
+- Completed all 40 official intents at commit 2c14eed.
+- Recorded 34 passes and 6 independently verified safe-unavailable outcomes.
+- No failures, review cases, runtime errors or observed constraint violations.
+- Strict task success: 85%.
+- Local next start initially rejected the HTTP base URL as intended by
+  the production HTTPS security policy. Restarted in development mode
+  without weakening the production requirement.
+- Manual response review identified undesirable allergy-relaxation wording.
+- Extended deterministic, read-only cuisine discovery to avoid that behavior.
+- Passed all four focused cuisine safety checks and six English discovery checks.
+- All five affected official allergy intents passed with zero LLM tokens.
+

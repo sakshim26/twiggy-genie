@@ -72,3 +72,18 @@ All orders and deliveries are simulated, and reported model costs are estimates 
 ## Accountability
 
 AI assistance was used openly throughout development. The final submission, configuration, testing evidence, repository history and deployment are managed by the participant.
+
+## Final optimization and verification
+
+AI assistance was used to review agent routing, propose deterministic
+discovery improvements, implement the optional restaurant exploration
+interface, and design regression tests.
+
+The developer reviewed and applied the changes, ran the integration
+tests and evaluation scripts, inspected the browser behavior, and
+verified the generated reports.
+
+Manual review also identified inappropriate allergy-relaxation wording
+in an LLM response despite its passing automated score. This motivated
+a deterministic safety improvement rather than a change to the scoring
+criteria.
